@@ -1,12 +1,11 @@
 import { useMemo, useState } from "react";
-import { Check, Coffee, Dumbbell, Moon, Sun, Walk } from "lucide-react";
+import { Check, Coffee, Moon, Sun, Walk } from "lucide-react";
 import {
   defaultVacation,
   defaultWeekend,
   defaultWorkday,
   Routine,
 } from "./routines";
-
 import "./styles.css";
 
 export default function Plan() {
@@ -18,14 +17,15 @@ export default function Plan() {
     day === 0 || day === 6 ? "Weekend" : "Workday";
 
   const [mode, setMode] = useState(defaultMode);
-
   const [completed, setCompleted] = useState<number[]>([]);
+
 
   const routine: Routine = useMemo(() => {
     if (mode === "Vacation") return defaultVacation;
     if (mode === "Weekend") return defaultWeekend;
     return defaultWorkday;
   }, [mode]);
+
 
   function toggleTask(id: number) {
     setCompleted((current) =>
@@ -35,24 +35,39 @@ export default function Plan() {
     );
   }
 
+
   function getIcon(category: string) {
-    switch (category) {
+    switch(category) {
       case "Move":
-        return <Walk size={20} />;
+        return <Walk size={18} />;
+
       case "Nutrition":
-        return <Coffee size={20} />;
+        return <Coffee size={18} />;
+
       case "Health":
-        return <Moon size={20} />;
+        return <Moon size={18} />;
+
       default:
-        return <Sun size={20} />;
+        return <Sun size={18} />;
     }
   }
+
+
+  const nextTask = routine.items.find(
+    (item) => !completed.includes(item.id)
+  );
+
 
   return (
     <div className="app">
 
+
       <div className="header">
-        <h1>Good morning</h1>
+
+        <h1>
+          Good morning
+        </h1>
+
         <p>
           {today.toLocaleDateString(undefined, {
             weekday: "long",
@@ -60,54 +75,106 @@ export default function Plan() {
             day: "numeric",
           })}
         </p>
+
+
+        <button
+          className="routine-pill"
+          onClick={() =>
+            setMode(
+              mode === "Workday"
+                ? "Weekend"
+                : mode === "Weekend"
+                ? "Vacation"
+                : "Workday"
+            )
+          }
+        >
+          {mode}
+        </button>
+
       </div>
 
-      <div className="card">
-        <h2>{mode}</h2>
 
-        <div className="mode-buttons">
-          {["Workday", "Weekend", "Vacation"].map((item) => (
-            <button
-              key={item}
-              className={mode === item ? "selected" : ""}
-              onClick={() => setMode(item)}
-            >
-              {item}
-            </button>
-          ))}
+
+      {nextTask && (
+
+        <div className="next-card">
+
+          <small>Next</small>
+
+          <strong>
+            {nextTask.title}
+          </strong>
+
+          <span>
+            {nextTask.time}
+          </span>
+
         </div>
-      </div>
+
+      )}
+
 
 
       <div className="card">
-        <h2>Today's Plan</h2>
+
+        <h2>
+          Today
+        </h2>
+
 
         {routine.items
           .filter((item) => item.enabled)
           .map((item) => {
-            const done = completed.includes(item.id);
+
+            const done =
+              completed.includes(item.id);
+
 
             return (
+
               <div
                 key={item.id}
-                className={`task ${done ? "completed" : ""}`}
-                onClick={() => toggleTask(item.id)}
+                className={`task ${
+                  done ? "completed" : ""
+                }`}
+                onClick={() =>
+                  toggleTask(item.id)
+                }
               >
 
                 <div className="schedule-icon">
-                  {done ? <Check size={20} /> : getIcon(item.category)}
+
+                  {done
+                    ? <Check size={18}/>
+                    : getIcon(item.category)
+                  }
+
                 </div>
+
 
                 <div>
-                  <strong>{item.title}</strong>
-                  <small>{item.time}</small>
+
+                  <strong>
+                    {item.title}
+                  </strong>
+
+                  <small>
+                    {item.time}
+                  </small>
+
                 </div>
 
+
               </div>
+
             );
+
           })}
 
+
       </div>
+
 
     </div>
   );
