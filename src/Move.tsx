@@ -1,19 +1,27 @@
-import { Play, StretchHorizontal, Footprints } from "lucide-react";
+import { Play, StretchHorizontal, Footprints, Plus } from "lucide-react";
 import ProgressBar from "./ProgressBar";
 import useLocalStorage from "./useLocalStorage";
 import "./styles.css";
 
 export default function Move() {
-
   const [walking, setWalking] =
     useLocalStorage("walking", 0);
 
   const [mobility, setMobility] =
     useLocalStorage("mobility", 0);
 
+  const [outdoorWalk, setOutdoorWalk] =
+    useLocalStorage("outdoorWalk", 0);
 
-  const walkingGoal = 30;
-  const mobilityGoal = 10;
+  const [otherExercise, setOtherExercise] =
+    useLocalStorage("otherExercise", 0);
+
+
+  const totalMovement =
+    walking +
+    mobility +
+    outdoorWalk +
+    otherExercise;
 
 
   return (
@@ -31,9 +39,9 @@ export default function Move() {
 
 
         <ProgressBar
-          label="Walking Pad"
-          current={walking}
-          goal={walkingGoal}
+          label="Total Movement"
+          current={totalMovement}
+          goal={40}
           unit=" min"
         />
 
@@ -44,6 +52,10 @@ export default function Move() {
             <Footprints size={20} />
           </div>
 
+          <div>
+            <strong>Walking Pad</strong>
+            <small>{walking} min</small>
+          </div>
 
           <button
             onClick={() =>
@@ -53,16 +65,42 @@ export default function Move() {
             -
           </button>
 
+          <button
+            onClick={() =>
+              setWalking(walking + 5)
+            }
+          >
+            +
+          </button>
 
-          <strong>
-            {walking} min
-          </strong>
+        </div>
 
+
+        <div className="task">
+
+          <div className="schedule-icon">
+            <Footprints size={20} />
+          </div>
+
+          <div>
+            <strong>Outdoor Walk</strong>
+            <small>{outdoorWalk} min</small>
+          </div>
 
           <button
             onClick={() =>
-              setWalking(
-                Math.min(walkingGoal, walking + 5)
+              setOutdoorWalk(
+                Math.max(0, outdoorWalk - 5)
+              )
+            }
+          >
+            -
+          </button>
+
+          <button
+            onClick={() =>
+              setOutdoorWalk(
+                outdoorWalk + 5
               )
             }
           >
@@ -72,21 +110,16 @@ export default function Move() {
         </div>
 
 
-
-        <ProgressBar
-          label="Mobility"
-          current={mobility}
-          goal={mobilityGoal}
-          unit=" min"
-        />
-
-
         <div className="task">
 
           <div className="schedule-icon">
             <StretchHorizontal size={20} />
           </div>
 
+          <div>
+            <strong>Mobility</strong>
+            <small>{mobility} min</small>
+          </div>
 
           <button
             onClick={() =>
@@ -96,16 +129,42 @@ export default function Move() {
             -
           </button>
 
+          <button
+            onClick={() =>
+              setMobility(mobility + 5)
+            }
+          >
+            +
+          </button>
 
-          <strong>
-            {mobility} min
-          </strong>
+        </div>
 
+
+        <div className="task">
+
+          <div className="schedule-icon">
+            <Plus size={20} />
+          </div>
+
+          <div>
+            <strong>Other Exercise</strong>
+            <small>{otherExercise} min</small>
+          </div>
 
           <button
             onClick={() =>
-              setMobility(
-                Math.min(mobilityGoal, mobility + 5)
+              setOtherExercise(
+                Math.max(0, otherExercise - 5)
+              )
+            }
+          >
+            -
+          </button>
+
+          <button
+            onClick={() =>
+              setOtherExercise(
+                otherExercise + 5
               )
             }
           >
@@ -118,80 +177,35 @@ export default function Move() {
       </div>
 
 
-
       <div className="card">
 
         <h2>Mobility Library</h2>
 
 
-        <div className="task">
-          <div className="schedule-icon">
-            <StretchHorizontal size={20}/>
+        {[
+          ["Morning Reset", "5 min"],
+          ["Desk Break", "3 min"],
+          ["Hip Opener", "8 min"],
+          ["Full Body Recovery", "15 min"],
+          ["Bedtime Stretch", "10 min"],
+        ].map(([title, time]) => (
+
+          <div className="task" key={title}>
+
+            <div className="schedule-icon">
+              <StretchHorizontal size={20}/>
+            </div>
+
+            <div>
+              <strong>{title}</strong>
+              <small>{time}</small>
+            </div>
+
+            <Play size={18}/>
+
           </div>
 
-          <div>
-            <strong>Morning Reset</strong>
-            <small>5 min</small>
-          </div>
-
-          <Play size={18}/>
-        </div>
-
-
-        <div className="task">
-          <div className="schedule-icon">
-            <StretchHorizontal size={20}/>
-          </div>
-
-          <div>
-            <strong>Desk Break</strong>
-            <small>3 min</small>
-          </div>
-
-          <Play size={18}/>
-        </div>
-
-
-        <div className="task">
-          <div className="schedule-icon">
-            <StretchHorizontal size={20}/>
-          </div>
-
-          <div>
-            <strong>Hip Opener</strong>
-            <small>8 min</small>
-          </div>
-
-          <Play size={18}/>
-        </div>
-
-
-        <div className="task">
-          <div className="schedule-icon">
-            <StretchHorizontal size={20}/>
-          </div>
-
-          <div>
-            <strong>Full Body Recovery</strong>
-            <small>15 min</small>
-          </div>
-
-          <Play size={18}/>
-        </div>
-
-
-        <div className="task">
-          <div className="schedule-icon">
-            <StretchHorizontal size={20}/>
-          </div>
-
-          <div>
-            <strong>Bedtime Stretch</strong>
-            <small>10 min</small>
-          </div>
-
-          <Play size={18}/>
-        </div>
+        ))}
 
 
       </div>
