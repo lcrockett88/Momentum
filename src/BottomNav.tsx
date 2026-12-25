@@ -1,4 +1,10 @@
-import { CalendarDays, HeartPulse, Dumbbell, Utensils, ChartNoAxesCombined } from "lucide-react";
+import {
+  CalendarDays,
+  HeartPulse,
+  Dumbbell,
+  Utensils,
+  ChartNoAxesCombined,
+} from "lucide-react";
 
 type BottomNavProps = {
   current: string;
@@ -13,38 +19,45 @@ export default function BottomNav({
   const items = [
     {
       name: "Plan",
-      icon: <CalendarDays size={20} />,
+      icon: <CalendarDays size={22} />,
     },
     {
       name: "Food",
-      icon: <Utensils size={20} />,
+      icon: <Utensils size={22} />,
     },
     {
       name: "Move",
-      icon: <Dumbbell size={20} />,
+      icon: <Dumbbell size={22} />,
     },
     {
       name: "Health",
-      icon: <HeartPulse size={20} />,
+      icon: <HeartPulse size={22} />,
     },
     {
       name: "Progress",
-      icon: <ChartNoAxesCombined size={20} />,
+      icon: <ChartNoAxesCombined size={22} />,
     },
   ];
 
   return (
-    <div className="nav">
+    <nav className="nav">
       {items.map((item) => (
-        <span
+        <button
           key={item.name}
-          className={current === item.name ? "active" : ""}
+          className={`nav-item ${
+            current === item.name ? "active" : ""
+          }`}
           onClick={() => onChange(item.name)}
         >
-          {item.icon}
-          <div>{item.name}</div>
-        </span>
+          <span className="nav-icon">
+            {item.icon}
+          </span>
+
+          <span className="nav-label">
+            {item.name}
+          </span>
+        </button>
       ))}
-    </div>
+    </nav>
   );
 }
