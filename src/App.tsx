@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./styles.css";
 
 const startingTasks = [
@@ -28,37 +28,84 @@ const startingTasks = [
   },
 ];
 
+
 export default function App() {
+
   const [tab, setTab] = useState("Today");
 
-  const [tasks, setTasks] = useState(startingTasks);
 
-  function toggleTask(id: number) {
+  const [tasks, setTasks] = useState(() => {
+
+    const saved =
+      localStorage.getItem("momentumTasks");
+
+    return saved
+      ? JSON.parse(saved)
+      : startingTasks;
+
+  });
+
+
+  useEffect(() => {
+
+    localStorage.setItem(
+      "momentumTasks",
+      JSON.stringify(tasks)
+    );
+
+  }, [tasks]);
+
+
+
+  function toggleTask(id:number) {
+
     setTasks(
-      tasks.map((task) =>
+      tasks.map(task =>
         task.id === id
-          ? { ...task, done: !task.done }
+          ? {
+              ...task,
+              done: !task.done
+            }
           : task
       )
     );
+
   }
 
-  const completed =
-    tasks.filter((task) => task.done).length;
 
-  const score = Math.round(
-    (completed / tasks.length) * 100
-  );
+
+  const completed =
+    tasks.filter(task => task.done).length;
+
+
+  const score =
+    Math.round(
+      (completed / tasks.length) * 100
+    );
+
+
 
   return (
+
     <div className="app">
 
+
       {tab === "Today" && (
+
         <>
+
           <header className="header">
-            <h1>Momentum</h1>
-            <p>Small actions. Stronger days.</p>
+
+            <h1>
+              Momentum
+            </h1>
+
+            <p>
+              Small actions. Stronger days.
+            </p>
+
           </header>
+
 
 
           <section className="card score-card">
@@ -89,6 +136,7 @@ export default function App() {
           </section>
 
 
+
           <section className="card">
 
             <h2>
@@ -96,143 +144,123 @@ export default function App() {
             </h2>
 
 
-            {tasks.map((task) => (
+            {tasks.map(task => (
 
               <div
+
                 key={task.id}
+
                 className={
                   task.done
                     ? "task completed"
                     : "task"
                 }
+
                 onClick={() =>
                   toggleTask(task.id)
                 }
+
               >
 
                 <strong>
+
                   {task.done ? "✓ " : "○ "}
+
                   {task.title}
+
                 </strong>
 
+
                 <small>
+
                   {task.subtitle}
+
                 </small>
+
 
               </div>
 
             ))}
 
-          </section>
-
-
-          <section className="card">
-
-            <h2>
-              Quick Add
-            </h2>
-
-            <button>
-              + Log Food
-            </button>
-
-            <button>
-              + Log Walk
-            </button>
-
-            <button>
-              + Workout
-            </button>
 
           </section>
 
         </>
+
       )}
 
 
 
       {tab === "Nutrition" && (
-        <>
-          <header className="header">
-            <h1>Nutrition</h1>
-            <p>Fuel your day with intention.</p>
-          </header>
 
+        <section className="card">
 
-          <section className="card">
+          <h2>
+            Nutrition
+          </h2>
 
-            <h2>
-              Today's Goals
-            </h2>
+          <p>
+            Track protein, calories, sugar, and food quality here.
+          </p>
 
+        </section>
 
-            <div className="task completed">
-
-              <strong>
-                🍗 Protein
-              </strong>
-
-              <small>
-                82g / 110g
-              </small>
-
-            </div>
-
-
-            <div className="task">
-
-              <strong>
-                🍬 Added Sugar
-              </strong>
-
-              <small>
-                Keep it lower today
-              </small>
-
-            </div>
-
-
-            <div className="task">
-
-              <strong>
-                🔎 Ingredient Quality
-              </strong>
-
-              <small>
-                Focus on less processed choices
-              </small>
-
-            </div>
-
-          </section>
-
-
-          <section className="card">
-
-            <h2>
-              Quick Add
-            </h2>
-
-            <button>
-              + Breakfast
-            </button>
-
-            <button>
-              + Lunch
-            </button>
-
-            <button>
-              + Snack
-            </button>
-
-          </section>
-
-        </>
       )}
 
 
 
-      {tab !== "Today" && tab !== "Nutrition" && (
+      {tab === "Progress" && (
+
+        <section className="card">
+
+          <h2>
+            Weekly Progress
+          </h2>
+
+
+          <div className="task completed">
+
+            🌿 Momentum
+
+            <small>
+              {score}% today
+            </small>
+
+          </div>
+
+
+          <div className="task">
+
+            🚶 Movement
+
+            <small>
+              Walking and workouts
+            </small>
+
+          </div>
+
+
+          <div className="task">
+
+            🍗 Nutrition
+
+            <small>
+              Protein consistency
+            </small>
+
+          </div>
+
+
+        </section>
+
+      )}
+
+
+
+      {tab !== "Today" &&
+       tab !== "Nutrition" &&
+       tab !== "Progress" && (
+
         <section className="card">
 
           <h2>
@@ -244,6 +272,7 @@ export default function App() {
           </p>
 
         </section>
+
       )}
 
 
@@ -255,27 +284,37 @@ export default function App() {
           "Nutrition",
           "Move",
           "Health",
-          "Progress",
-        ].map((item) => (
+          "Progress"
+        ].map(item => (
 
           <span
+
             key={item}
+
             className={
               tab === item
                 ? "active"
                 : ""
             }
+
             onClick={() =>
               setTab(item)
             }
+
           >
+
             {item}
+
           </span>
 
         ))}
 
+
       </nav>
 
+
     </div>
+
   );
+
 }
