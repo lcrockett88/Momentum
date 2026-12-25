@@ -1,3 +1,10 @@
+export const goals = {
+  calories: 1700,
+  protein: 110,
+  walkMinutes: 30,
+};
+
+
 export const defaultTasks = [
   {
     id: 1,
@@ -33,6 +40,7 @@ export const defaultTasks = [
 export const quickFoods = [
   {
     name: "Coffee + collagen",
+    meal: "Breakfast",
     calories: 80,
     protein: 10,
     sugar: 4,
@@ -40,6 +48,7 @@ export const quickFoods = [
   },
   {
     name: "G2G Protein Bar",
+    meal: "Snack",
     calories: 300,
     protein: 18,
     sugar: 13,
@@ -47,6 +56,7 @@ export const quickFoods = [
   },
   {
     name: "String Cheese",
+    meal: "Snack",
     calories: 80,
     protein: 7,
     sugar: 0,
@@ -54,6 +64,7 @@ export const quickFoods = [
   },
   {
     name: "PB Sandwich",
+    meal: "Lunch",
     calories: 350,
     protein: 14,
     sugar: 8,
@@ -61,6 +72,7 @@ export const quickFoods = [
   },
   {
     name: "Greek Yogurt Drink",
+    meal: "Breakfast",
     calories: 170,
     protein: 20,
     sugar: 8,
@@ -69,8 +81,16 @@ export const quickFoods = [
 ];
 
 
-export const goals = {
-  calories: 1700,
-  protein: 110,
-  walkMinutes: 30,
+export const emptyHealth = {
+  energy: 3,
+  mood: 3,
+  sleep: 3,
+  notes: "",
+};
+
+
+export const emptyMovement = {
+  walkMinutes: 0,
+  strength: false,
+  mobility: false,
 };
