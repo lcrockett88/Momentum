@@ -2,6 +2,7 @@ import { useState } from "react";
 import Plan from "./Plan";
 import Move from "./Move";
 import Food from "./Food";
+import Health from "./Health";
 import BottomNav from "./BottomNav";
 
 function App() {
@@ -13,7 +14,7 @@ function App() {
 
       {page === "Food" && <Food />}
       {page === "Move" && <Move />}
-      {page === "Health" && <div className="app">Health coming next</div>}
+      {page === "Health" && <Health />}
       {page === "Progress" && <div className="app">Progress coming next</div>}
 
       <BottomNav
