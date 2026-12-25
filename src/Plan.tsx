@@ -17,7 +17,6 @@ import {
 import type { Routine } from "./routines";
 import "./styles.css";
 
-
 export default function Plan() {
   const today = new Date();
 
@@ -26,21 +25,14 @@ export default function Plan() {
   const defaultMode =
     day === 0 || day === 6 ? "Weekend" : "Workday";
 
-
-  const [mode, setMode] =
-    useState(defaultMode);
-
-  const [completed, setCompleted] =
-    useState<number[]>([]);
-
-
+  const [mode, setMode] = useState(defaultMode);
+  const [completed, setCompleted] = useState<number[]>([]);
 
   const routine: Routine = useMemo(() => {
     if (mode === "Vacation") return defaultVacation;
     if (mode === "Weekend") return defaultWeekend;
     return defaultWorkday;
   }, [mode]);
-
 
 
   function toggleTask(id: number) {
@@ -50,7 +42,6 @@ export default function Plan() {
         : [...current, id]
     );
   }
-
 
 
   function getIcon(category: string) {
@@ -70,32 +61,27 @@ export default function Plan() {
   }
 
 
-
-  const nextTask =
-    routine.items.find(
-      (item) =>
-        !completed.includes(item.id)
-    );
-
+  const nextTask = routine.items.find(
+    (item) => !completed.includes(item.id)
+  );
 
 
   return (
     <div className="app">
 
-
       <div className="header">
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
+        <div className="top-header">
 
-          <h1>
-            Good morning
-          </h1>
+          <div>
+            <h1>
+              {today.toLocaleDateString(undefined, {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+              })}
+            </h1>
+          </div>
 
 
           <button
@@ -115,22 +101,10 @@ export default function Plan() {
 
         </div>
 
-
-        <p>
-          {today.toLocaleDateString(undefined, {
-            weekday: "long",
-            month: "long",
-            day: "numeric",
-          })}
-        </p>
-
       </div>
 
 
-
-
       {nextTask && (
-
         <div className="next-card">
 
           <small>
@@ -146,34 +120,24 @@ export default function Plan() {
           </span>
 
         </div>
-
       )}
-
-
-
 
 
 
       <div className="card">
 
         <h2>
-          Today
+          Schedule
         </h2>
 
-
         {routine.items
-          .filter(
-            (item) =>
-              item.enabled
-          )
+          .filter((item) => item.enabled)
           .map((item) => {
 
             const done =
               completed.includes(item.id);
 
-
             return (
-
               <div
                 key={item.id}
                 className={`task ${
@@ -194,7 +158,7 @@ export default function Plan() {
                 </div>
 
 
-                <div>
+                <div className="task-info">
 
                   <strong>
                     {item.title}
@@ -206,17 +170,12 @@ export default function Plan() {
 
                 </div>
 
-
               </div>
-
             );
 
           })}
 
-
       </div>
-
-
 
 
 
@@ -226,30 +185,23 @@ export default function Plan() {
           Food
         </h2>
 
+        {["Breakfast", "Lunch", "Dinner"].map((meal) => (
 
-        <div className="task">
+          <div className="food-row" key={meal}>
 
-          <div className="schedule-icon">
-            <Utensils size={18}/>
-          </div>
-
-
-          <div>
             <strong>
-              Log meals
+              {meal}
             </strong>
 
-            <small>
-              Track calories, protein, sugar
-            </small>
+            <button className="add-button">
+              + Add
+            </button>
+
           </div>
 
-
-        </div>
+        ))}
 
       </div>
-
-
 
 
 
@@ -259,28 +211,25 @@ export default function Plan() {
           Movement
         </h2>
 
-
         <div className="task">
 
           <div className="schedule-icon">
             <Footprints size={18}/>
           </div>
 
-
-          <div>
+          <div className="task-info">
 
             <strong>
-              Walking pad
+              Walking Pad
             </strong>
 
             <small>
-              + Add movement
+              Goal: 30 min
             </small>
 
           </div>
 
         </div>
-
 
       </div>
 
