@@ -11,21 +11,25 @@ const dailyTasks = [
     id: 1,
     title: "Coffee + collagen",
     subtitle: "Morning routine",
+    category: "health",
   },
   {
     id: 2,
     title: "Protein-focused meal",
     subtitle: "Nutrition goal",
+    category: "nutrition",
   },
   {
     id: 3,
     title: "Walk 30 minutes",
     subtitle: "Movement goal",
+    category: "movement",
   },
   {
     id: 4,
     title: "Wind down",
     subtitle: "9 PM routine",
+    category: "health",
   },
 ];
 
@@ -53,7 +57,6 @@ const foodOptions = [
 
 
 export default function App() {
-
 
   const [tab, setTab] =
     useState("Today");
@@ -139,30 +142,53 @@ export default function App() {
     ).length;
 
 
-
-  const score =
-    Math.round(
-      completed /
-      tasks.length *
-      100
-    );
-
-
-
   const calories =
     foods.reduce(
-      (total, food) =>
-        total + food.calories,
+      (sum, food) =>
+        sum + food.calories,
       0
     );
 
 
   const protein =
     foods.reduce(
-      (total, food) =>
-        total + food.protein,
+      (sum, food) =>
+        sum + food.protein,
       0
     );
+
+
+
+  const nutritionScore =
+    Math.min(
+      protein / 110 * 25,
+      25
+    );
+
+
+  const habitScore =
+    (completed / tasks.length) * 25;
+
+
+  const momentumScore =
+    Math.round(
+      nutritionScore +
+      habitScore +
+      (completed >= 3 ? 25 : 10) +
+      (completed >= 4 ? 25 : 10)
+    );
+
+
+  const today =
+    new Date().toLocaleDateString(
+      "en-US",
+      {
+        weekday:"long",
+        month:"long",
+        day:"numeric"
+      }
+    );
+
 
 
   return (
@@ -172,101 +198,51 @@ export default function App() {
 
       {tab === "Today" && (
 
-        <>
-
-          <header className="header">
-
-            <h1>
-              Momentum
-            </h1>
-
-            <p>
-              Small actions. Stronger days.
-            </p>
-
-          </header>
-
-
-          <Card>
-
-            <div className="momentum-row">
-
-              <div className="momentum-text">
-
-                <h2>
-                  Today's Momentum
-                </h2>
-
-                <p>
-                  Build your day one step at a time.
-                </p>
-
-              </div>
-
-
-              <ProgressRing
-                value={score}
-              />
-
-            </div>
-
-          </Card>
-
-
-
-          <Card>
-
-            <h2>
-              Today's Flow
-            </h2>
-
-
-            {tasks.map(task => (
-
-              <TaskCard
-
-                key={task.id}
-
-                title={task.title}
-
-                subtitle={task.subtitle}
-
-                done={task.done}
-
-                onClick={() =>
-                  toggleTask(task.id)
-                }
-
-              />
-
-            ))}
-
-
-          </Card>
-
-
-
-        </>
-
-      )}
-
-
-
-      {tab === "Nutrition" && (
-
-        <>
+      <>
 
         <header className="header">
 
+          <p>
+            {today}
+          </p>
+
           <h1>
-            Nutrition
+            Momentum
           </h1>
 
           <p>
-            Fuel your day with intention.
+            Small actions. Stronger days.
           </p>
 
         </header>
+
+
+
+        <Card>
+
+          <div className="momentum-row">
+
+            <div className="momentum-text">
+
+              <h2>
+                Today's Momentum
+              </h2>
+
+              <p>
+                Build your day one step at a time.
+              </p>
+
+            </div>
+
+
+            <ProgressRing
+              value={momentumScore}
+            />
+
+          </div>
+
+        </Card>
+
 
 
         <Card>
@@ -277,6 +253,13 @@ export default function App() {
 
 
           <div className="task completed">
+
+            ✓ {completed} habits completed
+
+          </div>
+
+
+          <div className="task">
 
             🍗 Protein
 
@@ -301,10 +284,78 @@ export default function App() {
         </Card>
 
 
+
+        <Card>
+
+          <h2>
+            Today's Flow
+          </h2>
+
+
+          {tasks.map(task => (
+
+            <TaskCard
+
+              key={task.id}
+
+              title={task.title}
+
+              subtitle={task.subtitle}
+
+              done={task.done}
+
+              onClick={() =>
+                toggleTask(task.id)
+              }
+
+            />
+
+          ))}
+
+
+        </Card>
+
+
+
         <Card>
 
           <h2>
             Quick Add
+          </h2>
+
+
+          <button>
+            + Food
+          </button>
+
+          <button>
+            + Walk
+          </button>
+
+          <button>
+            + Workout
+          </button>
+
+          <button>
+            + Check-in
+          </button>
+
+
+        </Card>
+
+
+      </>
+
+      )}
+
+
+
+      {tab === "Nutrition" && (
+
+        <Card>
+
+          <h2>
+            Nutrition
           </h2>
 
 
@@ -326,10 +377,7 @@ export default function App() {
 
           ))}
 
-
         </Card>
-
-        </>
 
       )}
 
@@ -344,20 +392,12 @@ export default function App() {
           </h2>
 
           <div className="task">
-            🚶 Walk
-            <small>
-              30 minute goal
-            </small>
+            🚶 Walk 30 minutes
           </div>
-
 
           <div className="task">
-            💪 Strength
-            <small>
-              Mobility + resistance
-            </small>
+            💪 Strength or mobility
           </div>
-
 
         </Card>
 
@@ -370,7 +410,7 @@ export default function App() {
         <Card>
 
           <h2>
-            Daily Check-In
+            Health Check-In
           </h2>
 
           <div className="task">
@@ -384,7 +424,6 @@ export default function App() {
           <div className="task">
             🌙 Sleep
           </div>
-
 
         </Card>
 
@@ -400,31 +439,15 @@ export default function App() {
             Progress
           </h2>
 
-
           <div className="task completed">
 
             🌿 Momentum
 
             <small>
-              {score}% today
+              {momentumScore}% today
             </small>
 
           </div>
-
-
-          <div className="task">
-
-            🥗 Protein consistency
-
-          </div>
-
-
-          <div className="task">
-
-            🚶 Movement streak
-
-          </div>
-
 
         </Card>
 
@@ -453,7 +476,9 @@ export default function App() {
               setTab(item)
             }
           >
+
             {item}
+
           </span>
 
         ))}
@@ -464,5 +489,4 @@ export default function App() {
     </div>
 
   );
-
 }
