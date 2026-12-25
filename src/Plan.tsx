@@ -4,8 +4,9 @@ import {
   defaultVacation,
   defaultWeekend,
   defaultWorkday,
-  Routine,
 } from "./routines";
+
+import type { Routine } from "./routines";
 import "./styles.css";
 
 export default function Plan() {
