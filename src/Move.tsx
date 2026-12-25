@@ -1,34 +1,16 @@
+import { useState } from "react";
 import { Dumbbell, Play, StretchHorizontal, Footprints } from "lucide-react";
+import ProgressBar from "./ProgressBar";
 import "./styles.css";
 
 export default function Move() {
-  const mobility = [
-    {
-      title: "Morning Reset",
-      time: "5 min",
-      description: "Wake up your body and loosen up",
-    },
-    {
-      title: "Desk Break",
-      time: "3 min",
-      description: "Neck, shoulders, and posture reset",
-    },
-    {
-      title: "Hip Opener",
-      time: "8 min",
-      description: "Mobility for hips and lower body",
-    },
-    {
-      title: "Full Body Recovery",
-      time: "15 min",
-      description: "Relax and restore",
-    },
-    {
-      title: "Bedtime Stretch",
-      time: "10 min",
-      description: "Wind down before sleep",
-    },
-  ];
+
+  const [walking, setWalking] = useState(0);
+  const walkingGoal = 30;
+
+  const [mobility, setMobility] = useState(0);
+  const mobilityGoal = 10;
+
 
   return (
     <div className="app">
@@ -40,54 +22,107 @@ export default function Move() {
 
 
       <div className="card">
+
         <h2>Today's Movement</h2>
 
+        <ProgressBar
+          label="Walking Pad"
+          current={walking}
+          goal={walkingGoal}
+          unit=" min"
+        />
+
         <div className="task">
+
           <div className="schedule-icon">
             <Footprints size={20} />
           </div>
 
-          <div>
-            <strong>Walking Pad</strong>
-            <small>30 minutes</small>
-          </div>
+          <button
+            onClick={() =>
+              setWalking(Math.max(0, walking - 5))
+            }
+          >
+            -
+          </button>
+
+          <strong>{walking} min</strong>
+
+          <button
+            onClick={() =>
+              setWalking(Math.min(walkingGoal, walking + 5))
+            }
+          >
+            +
+          </button>
+
         </div>
 
 
+        <ProgressBar
+          label="Mobility"
+          current={mobility}
+          goal={mobilityGoal}
+          unit=" min"
+        />
+
         <div className="task">
+
           <div className="schedule-icon">
-            <Dumbbell size={20} />
+            <StretchHorizontal size={20} />
           </div>
 
-          <div>
-            <strong>Strength</strong>
-            <small>Optional</small>
-          </div>
+          <button
+            onClick={() =>
+              setMobility(Math.max(0, mobility - 5))
+            }
+          >
+            -
+          </button>
+
+          <strong>{mobility} min</strong>
+
+          <button
+            onClick={() =>
+              setMobility(Math.min(mobilityGoal, mobility + 5))
+            }
+          >
+            +
+          </button>
+
         </div>
 
       </div>
+
 
 
       <div className="card">
 
         <h2>Mobility Library</h2>
 
-        {mobility.map((item) => (
-          <div className="task" key={item.title}>
+        {[
+          ["Morning Reset", "5 min"],
+          ["Desk Break", "3 min"],
+          ["Hip Opener", "8 min"],
+          ["Full Body Recovery", "15 min"],
+          ["Bedtime Stretch", "10 min"],
+        ].map(([title, time]) => (
+
+          <div className="task" key={title}>
 
             <div className="schedule-icon">
-              <StretchHorizontal size={20} />
+              <StretchHorizontal size={20}/>
             </div>
 
             <div>
-              <strong>{item.title}</strong>
-              <small>{item.time}</small>
-              <p>{item.description}</p>
+              <strong>{title}</strong>
+              <small>{time}</small>
             </div>
 
-            <Play size={18} />
+            <Play size={18}/>
 
           </div>
+
         ))}
 
       </div>
