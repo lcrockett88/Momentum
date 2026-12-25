@@ -5,55 +5,11 @@ import Card from "./components/Card";
 import ProgressRing from "./components/ProgressRing";
 import TaskCard from "./components/TaskCard";
 
-
-const dailyTasks = [
-  {
-    id: 1,
-    title: "Coffee + collagen",
-    subtitle: "Morning routine",
-    category: "health",
-  },
-  {
-    id: 2,
-    title: "Protein-focused meal",
-    subtitle: "Nutrition goal",
-    category: "nutrition",
-  },
-  {
-    id: 3,
-    title: "Walk 30 minutes",
-    subtitle: "Movement goal",
-    category: "movement",
-  },
-  {
-    id: 4,
-    title: "Wind down",
-    subtitle: "9 PM routine",
-    category: "health",
-  },
-];
-
-
-const foodOptions = [
-  {
-    name: "Coffee + collagen",
-    calories: 80,
-    protein: 10,
-    sugar: 4,
-  },
-  {
-    name: "G2G Protein Bar",
-    calories: 300,
-    protein: 18,
-    sugar: 13,
-  },
-  {
-    name: "String Cheese",
-    calories: 80,
-    protein: 7,
-    sugar: 0,
-  },
-];
+import {
+  defaultTasks,
+  quickFoods,
+  goals,
+} from "./data";
 
 
 export default function App() {
@@ -72,10 +28,7 @@ export default function App() {
 
       return saved
         ? JSON.parse(saved)
-        : dailyTasks.map(task => ({
-            ...task,
-            done:false,
-          }));
+        : defaultTasks;
 
     });
 
@@ -92,6 +45,33 @@ export default function App() {
       return saved
         ? JSON.parse(saved)
         : [];
+
+    });
+
+
+
+  const [walkMinutes, setWalkMinutes] =
+    useState(() => {
+
+      const saved =
+        localStorage.getItem(
+          "walkMinutes"
+        );
+
+      return saved
+        ? Number(saved)
+        : 0;
+
+    });
+
+
+
+  const [health, setHealth] =
+    useState({
+
+      energy: 3,
+      mood: 3,
+      sleep: 3,
 
     });
 
@@ -119,18 +99,40 @@ export default function App() {
 
 
 
+  useEffect(() => {
+
+    localStorage.setItem(
+      "walkMinutes",
+      String(walkMinutes)
+    );
+
+  }, [walkMinutes]);
+
+
+
   function toggleTask(id:number){
 
     setTasks(
       tasks.map(task =>
         task.id === id
         ? {
-            ...task,
-            done: !task.done
-          }
+          ...task,
+          done: !task.done
+        }
         : task
       )
     );
+
+  }
+
+
+
+  function addFood(food:any){
+
+    setFoods([
+      ...foods,
+      food
+    ]);
 
   }
 
@@ -142,12 +144,14 @@ export default function App() {
     ).length;
 
 
+
   const calories =
     foods.reduce(
       (sum, food) =>
         sum + food.calories,
       0
     );
+
 
 
   const protein =
@@ -159,24 +163,37 @@ export default function App() {
 
 
 
-  const nutritionScore =
+  const sugar =
+    foods.reduce(
+      (sum, food) =>
+        sum + food.sugar,
+      0
+    );
+
+
+
+  const score =
     Math.min(
-      protein / 110 * 25,
-      25
+      100,
+      Math.round(
+
+        (completed / tasks.length * 40)
+
+        +
+
+        (protein / goals.protein * 25)
+
+        +
+
+        (walkMinutes / goals.walkMinutes * 25)
+
+        +
+
+        (health.energy / 3 * 10)
+
+      )
     );
 
-
-  const habitScore =
-    (completed / tasks.length) * 25;
-
-
-  const momentumScore =
-    Math.round(
-      nutritionScore +
-      habitScore +
-      (completed >= 3 ? 25 : 10) +
-      (completed >= 4 ? 25 : 10)
-    );
 
 
   const today =
@@ -191,302 +208,404 @@ export default function App() {
 
 
 
-  return (
+return (
 
-    <div className="app">
+<div className="app">
 
 
-      {tab === "Today" && (
+{tab === "Today" &&
 
-      <>
+<>
 
-        <header className="header">
+<header className="header">
 
-          <p>
-            {today}
-          </p>
+<p>{today}</p>
 
-          <h1>
-            Momentum
-          </h1>
+<h1>
+Momentum
+</h1>
 
-          <p>
-            Small actions. Stronger days.
-          </p>
+<p>
+Small actions. Stronger days.
+</p>
 
-        </header>
+</header>
 
 
 
-        <Card>
+<Card>
 
-          <div className="momentum-row">
+<div className="momentum-row">
 
-            <div className="momentum-text">
+<div className="momentum-text">
 
-              <h2>
-                Today's Momentum
-              </h2>
+<h2>
+Today's Momentum
+</h2>
 
-              <p>
-                Build your day one step at a time.
-              </p>
+<p>
+Your daily wellness score
+</p>
 
-            </div>
+</div>
 
 
-            <ProgressRing
-              value={momentumScore}
-            />
+<ProgressRing value={score}/>
 
-          </div>
 
-        </Card>
+</div>
 
+</Card>
 
 
-        <Card>
 
-          <h2>
-            Today's Summary
-          </h2>
+<Card>
 
+<h2>
+Today's Summary
+</h2>
 
-          <div className="task completed">
 
-            ✓ {completed} habits completed
+<div className="task completed">
 
-          </div>
+🌿 {completed} habits completed
 
+</div>
 
-          <div className="task">
 
-            🍗 Protein
+<div className="task">
 
-            <small>
-              {protein}g / 110g
-            </small>
+🍗 Protein
 
-          </div>
+<small>
+{protein}g / {goals.protein}g
+</small>
 
+</div>
 
-          <div className="task">
 
-            🔥 Calories
+<div className="task">
 
-            <small>
-              {calories} / 1700
-            </small>
+🚶 Walking
 
-          </div>
+<small>
+{walkMinutes} / {goals.walkMinutes} min
+</small>
 
+</div>
 
-        </Card>
 
+</div>
 
+</Card>
 
-        <Card>
 
-          <h2>
-            Today's Flow
-          </h2>
 
+<Card>
 
-          {tasks.map(task => (
+<h2>
+Today's Flow
+</h2>
 
-            <TaskCard
 
-              key={task.id}
+{tasks.map(task =>
 
-              title={task.title}
+<TaskCard
 
-              subtitle={task.subtitle}
+key={task.id}
 
-              done={task.done}
+title={task.title}
 
-              onClick={() =>
-                toggleTask(task.id)
-              }
+subtitle={task.subtitle}
 
-            />
+done={task.done}
 
-          ))}
+onClick={() =>
+toggleTask(task.id)
+}
 
+/>
 
-        </Card>
+)}
 
 
+</Card>
 
-        <Card>
 
-          <h2>
-            Quick Add
-          </h2>
+</>
 
+}
 
-          <button>
-            + Food
-          </button>
 
-          <button>
-            + Walk
-          </button>
 
-          <button>
-            + Workout
-          </button>
+{tab === "Nutrition" &&
 
-          <button>
-            + Check-in
-          </button>
+<>
 
+<header className="header">
 
-        </Card>
+<h1>
+Nutrition
+</h1>
 
+<p>
+Fuel your body intentionally.
+</p>
 
-      </>
+</header>
 
-      )}
 
 
+<Card>
 
-      {tab === "Nutrition" && (
+<h2>
+Today's Totals
+</h2>
 
-        <Card>
 
-          <h2>
-            Nutrition
-          </h2>
+<div className="task completed">
 
+🔥 Calories
 
-          {foodOptions.map(food => (
+<small>
+{calories} / {goals.calories}
+</small>
 
-            <button
-              key={food.name}
-              onClick={() =>
-                setFoods([
-                  ...foods,
-                  food
-                ])
-              }
-            >
+</div>
 
-              + {food.name}
 
-            </button>
+<div className="task completed">
 
-          ))}
+🍗 Protein
 
-        </Card>
+<small>
+{protein}g / {goals.protein}g
+</small>
 
-      )}
+</div>
 
 
+<div className="task">
 
-      {tab === "Move" && (
+🍬 Added Sugar
 
-        <Card>
+<small>
+{sugar}g
+</small>
 
-          <h2>
-            Movement
-          </h2>
+</div>
 
-          <div className="task">
-            🚶 Walk 30 minutes
-          </div>
 
-          <div className="task">
-            💪 Strength or mobility
-          </div>
+</Card>
 
-        </Card>
 
-      )}
 
+<Card>
 
+<h2>
+Quick Add Food
+</h2>
 
-      {tab === "Health" && (
 
-        <Card>
+{quickFoods.map(food =>
 
-          <h2>
-            Health Check-In
-          </h2>
+<button
+key={food.name}
+onClick={() =>
+addFood(food)
+}
+>
 
-          <div className="task">
-            ⚡ Energy
-          </div>
++ {food.name}
 
-          <div className="task">
-            😊 Mood
-          </div>
+</button>
 
-          <div className="task">
-            🌙 Sleep
-          </div>
+)}
 
-        </Card>
 
-      )}
+</Card>
 
+</>
 
+}
 
-      {tab === "Progress" && (
 
-        <Card>
 
-          <h2>
-            Progress
-          </h2>
+{tab === "Move" &&
 
-          <div className="task completed">
+<Card>
 
-            🌿 Momentum
+<h2>
+Movement
+</h2>
 
-            <small>
-              {momentumScore}% today
-            </small>
 
-          </div>
+<div className="task">
 
-        </Card>
+🚶 Walk
 
-      )}
+<small>
+{walkMinutes} minutes
+</small>
 
+</div>
 
 
-      <nav className="nav">
+<button
+onClick={() =>
+setWalkMinutes(
+walkMinutes + 5
+)
+}
+>
 
-        {[
-          "Today",
-          "Nutrition",
-          "Move",
-          "Health",
-          "Progress"
-        ].map(item => (
++ Add 5 Minutes
 
-          <span
-            key={item}
-            className={
-              tab === item
-              ? "active"
-              : ""
-            }
-            onClick={() =>
-              setTab(item)
-            }
-          >
+</button>
 
-            {item}
 
-          </span>
+<div className="task">
 
-        ))}
+💪 Strength
 
-      </nav>
+<small>
+Coming next
+</small>
 
+</div>
 
-    </div>
 
-  );
+</Card>
+
+}
+
+
+
+{tab === "Health" &&
+
+<Card>
+
+<h2>
+Daily Check-In
+</h2>
+
+
+<div className="task">
+
+⚡ Energy: {health.energy}/3
+
+</div>
+
+
+<div className="task">
+
+😊 Mood: {health.mood}/3
+
+</div>
+
+
+<div className="task">
+
+🌙 Sleep: {health.sleep}/3
+
+</div>
+
+
+</Card>
+
+}
+
+
+
+{tab === "Progress" &&
+
+<Card>
+
+<h2>
+Progress
+</h2>
+
+
+<div className="task completed">
+
+🌿 Momentum Score
+
+<small>
+{score}%
+</small>
+
+</div>
+
+
+<div className="task">
+
+🍗 Protein Goal
+
+<small>
+{protein >= goals.protein
+? "Complete"
+: "Keep going"}
+</small>
+
+</div>
+
+
+<div className="task">
+
+🚶 Walking Goal
+
+<small>
+{walkMinutes >= goals.walkMinutes
+? "Complete"
+: "Keep going"}
+</small>
+
+</div>
+
+
+</Card>
+
+}
+
+
+
+<nav className="nav">
+
+{[
+"Today",
+"Nutrition",
+"Move",
+"Health",
+"Progress"
+].map(item =>
+
+<span
+
+key={item}
+
+className={
+tab === item
+? "active"
+: ""
+}
+
+onClick={() =>
+setTab(item)
+}
+
+>
+
+{item}
+
+</span>
+
+)}
+
+</nav>
+
+
+</div>
+
+);
+
 }
