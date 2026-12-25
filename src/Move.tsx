@@ -1,14 +1,18 @@
-import { useState } from "react";
-import { Dumbbell, Play, StretchHorizontal, Footprints } from "lucide-react";
+import { Play, StretchHorizontal, Footprints } from "lucide-react";
 import ProgressBar from "./ProgressBar";
+import useLocalStorage from "./useLocalStorage";
 import "./styles.css";
 
 export default function Move() {
 
-  const [walking, setWalking] = useState(0);
-  const walkingGoal = 30;
+  const [walking, setWalking] =
+    useLocalStorage("walking", 0);
 
-  const [mobility, setMobility] = useState(0);
+  const [mobility, setMobility] =
+    useLocalStorage("mobility", 0);
+
+
+  const walkingGoal = 30;
   const mobilityGoal = 10;
 
 
@@ -25,6 +29,7 @@ export default function Move() {
 
         <h2>Today's Movement</h2>
 
+
         <ProgressBar
           label="Walking Pad"
           current={walking}
@@ -32,11 +37,13 @@ export default function Move() {
           unit=" min"
         />
 
+
         <div className="task">
 
           <div className="schedule-icon">
             <Footprints size={20} />
           </div>
+
 
           <button
             onClick={() =>
@@ -46,17 +53,24 @@ export default function Move() {
             -
           </button>
 
-          <strong>{walking} min</strong>
+
+          <strong>
+            {walking} min
+          </strong>
+
 
           <button
             onClick={() =>
-              setWalking(Math.min(walkingGoal, walking + 5))
+              setWalking(
+                Math.min(walkingGoal, walking + 5)
+              )
             }
           >
             +
           </button>
 
         </div>
+
 
 
         <ProgressBar
@@ -66,11 +80,13 @@ export default function Move() {
           unit=" min"
         />
 
+
         <div className="task">
 
           <div className="schedule-icon">
             <StretchHorizontal size={20} />
           </div>
+
 
           <button
             onClick={() =>
@@ -80,17 +96,24 @@ export default function Move() {
             -
           </button>
 
-          <strong>{mobility} min</strong>
+
+          <strong>
+            {mobility} min
+          </strong>
+
 
           <button
             onClick={() =>
-              setMobility(Math.min(mobilityGoal, mobility + 5))
+              setMobility(
+                Math.min(mobilityGoal, mobility + 5)
+              )
             }
           >
             +
           </button>
 
         </div>
+
 
       </div>
 
@@ -100,32 +123,79 @@ export default function Move() {
 
         <h2>Mobility Library</h2>
 
-        {[
-          ["Morning Reset", "5 min"],
-          ["Desk Break", "3 min"],
-          ["Hip Opener", "8 min"],
-          ["Full Body Recovery", "15 min"],
-          ["Bedtime Stretch", "10 min"],
-        ].map(([title, time]) => (
 
-          <div className="task" key={title}>
-
-            <div className="schedule-icon">
-              <StretchHorizontal size={20}/>
-            </div>
-
-            <div>
-              <strong>{title}</strong>
-              <small>{time}</small>
-            </div>
-
-            <Play size={18}/>
-
+        <div className="task">
+          <div className="schedule-icon">
+            <StretchHorizontal size={20}/>
           </div>
 
-        ))}
+          <div>
+            <strong>Morning Reset</strong>
+            <small>5 min</small>
+          </div>
+
+          <Play size={18}/>
+        </div>
+
+
+        <div className="task">
+          <div className="schedule-icon">
+            <StretchHorizontal size={20}/>
+          </div>
+
+          <div>
+            <strong>Desk Break</strong>
+            <small>3 min</small>
+          </div>
+
+          <Play size={18}/>
+        </div>
+
+
+        <div className="task">
+          <div className="schedule-icon">
+            <StretchHorizontal size={20}/>
+          </div>
+
+          <div>
+            <strong>Hip Opener</strong>
+            <small>8 min</small>
+          </div>
+
+          <Play size={18}/>
+        </div>
+
+
+        <div className="task">
+          <div className="schedule-icon">
+            <StretchHorizontal size={20}/>
+          </div>
+
+          <div>
+            <strong>Full Body Recovery</strong>
+            <small>15 min</small>
+          </div>
+
+          <Play size={18}/>
+        </div>
+
+
+        <div className="task">
+          <div className="schedule-icon">
+            <StretchHorizontal size={20}/>
+          </div>
+
+          <div>
+            <strong>Bedtime Stretch</strong>
+            <small>10 min</small>
+          </div>
+
+          <Play size={18}/>
+        </div>
+
 
       </div>
+
 
     </div>
   );
