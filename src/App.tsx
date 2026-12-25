@@ -1,22 +1,90 @@
+import { useState } from "react";
 import "./styles.css";
 
+const startingTasks = [
+  {
+    id: 1,
+    title: "Coffee + collagen",
+    subtitle: "Morning routine",
+    done: false,
+  },
+  {
+    id: 2,
+    title: "Protein-focused meal",
+    subtitle: "Nutrition goal",
+    done: false,
+  },
+  {
+    id: 3,
+    title: "Walk 30 minutes",
+    subtitle: "Movement",
+    done: false,
+  },
+  {
+    id: 4,
+    title: "Wind down",
+    subtitle: "9 PM routine",
+    done: false,
+  },
+];
+
+
 export default function App() {
+
+  const [tasks, setTasks] = useState(startingTasks);
+
+
+  function toggleTask(id:number){
+
+    setTasks(
+      tasks.map(task =>
+        task.id === id
+          ? {...task, done: !task.done}
+          : task
+      )
+    );
+
+  }
+
+
+  const completed =
+    tasks.filter(task => task.done).length;
+
+
+  const score =
+    Math.round(
+      (completed / tasks.length) * 100
+    );
+
+
   return (
+
     <div className="app">
 
       <header className="header">
+
         <h1>Momentum</h1>
-        <p>Good morning, Lisa 🌿</p>
+
+        <p>
+          Good morning, Lisa 🌿
+        </p>
+
       </header>
 
 
       <section className="card score-card">
 
         <div className="circle">
-          <span>72%</span>
+
+          {score}%
+
         </div>
 
-        <h2>Today's Momentum</h2>
+
+        <h2>
+          Today's Momentum
+        </h2>
+
 
         <p>
           Small actions. Stronger days.
@@ -27,49 +95,67 @@ export default function App() {
 
       <section className="card">
 
-        <h2>Next Up</h2>
-
-        <div className="task">
-          ☕ Coffee + collagen
-          <small>Morning routine</small>
-        </div>
+        <h2>
+          Today's Flow
+        </h2>
 
 
-        <div className="task">
-          🍽 Protein-focused meal
-          <small>Nutrition goal</small>
-        </div>
+        {tasks.map(task => (
 
+          <div
 
-        <div className="task">
-          🚶 Walk 30 minutes
-          <small>Movement</small>
-        </div>
+            key={task.id}
 
+            className={
+              task.done
+              ? "task completed"
+              : "task"
+            }
 
-        <div className="task">
-          🌙 Wind down
-          <small>9 PM routine</small>
-        </div>
+            onClick={() =>
+              toggleTask(task.id)
+            }
+
+          >
+
+            <strong>
+              {task.done ? "✓ " : "○ "}
+              {task.title}
+            </strong>
+
+            <small>
+              {task.subtitle}
+            </small>
+
+          </div>
+
+        ))}
+
 
       </section>
 
 
       <section className="card">
 
-        <h2>Quick Add</h2>
+        <h2>
+          Quick Add
+        </h2>
+
 
         <button>
           + Log Food
         </button>
 
+
         <button>
           + Log Walk
         </button>
 
+
         <button>
           + Workout
         </button>
+
 
       </section>
 
@@ -100,5 +186,7 @@ export default function App() {
 
 
     </div>
+
   );
+
 }
