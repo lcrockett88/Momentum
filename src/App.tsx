@@ -22,20 +22,20 @@ const habitsStart = [
   },
   {
     id: 2,
-    title: "Protein-focused meal",
-    subtitle: "Nutrition goal",
+    title: "Hit protein goal",
+    subtitle: "Nutrition focus",
     done: false,
   },
   {
     id: 3,
-    title: "Walk 30 minutes",
-    subtitle: "Movement goal",
+    title: "Move your body",
+    subtitle: "30 minute walk",
     done: false,
   },
   {
     id: 4,
     title: "Wind down",
-    subtitle: "9 PM routine",
+    subtitle: "Evening routine",
     done: false,
   },
 ];
@@ -61,6 +61,12 @@ export default function App() {
     Number(localStorage.getItem("walk") || 0)
   );
 
+  const [history, setHistory] = useState(() =>
+    JSON.parse(
+      localStorage.getItem("history") || "[]"
+    )
+  );
+
   const [strength, setStrength] = useState(false);
   const [mobility, setMobility] = useState(false);
 
@@ -71,92 +77,118 @@ export default function App() {
     notes: "",
   });
 
-  const [history, setHistory] = useState(() =>
-    JSON.parse(
-      localStorage.getItem("history") || "[]"
-    )
-  );
-
 
   useEffect(() => {
-    localStorage.setItem("habits", JSON.stringify(habits));
+    localStorage.setItem(
+      "habits",
+      JSON.stringify(habits)
+    );
   }, [habits]);
 
+
   useEffect(() => {
-    localStorage.setItem("foodLog", JSON.stringify(foodLog));
+    localStorage.setItem(
+      "foodLog",
+      JSON.stringify(foodLog)
+    );
   }, [foodLog]);
 
+
   useEffect(() => {
-    localStorage.setItem("walk", String(walk));
+    localStorage.setItem(
+      "walk",
+      String(walk)
+    );
   }, [walk]);
 
+
   useEffect(() => {
-    localStorage.setItem("history", JSON.stringify(history));
+    localStorage.setItem(
+      "history",
+      JSON.stringify(history)
+    );
   }, [history]);
-
-
-  const completed =
-    habits.filter(h => h.done).length;
-
-  const calories =
-    foodLog.reduce((a:any,b:any)=>a+b.calories,0);
-
-  const protein =
-    foodLog.reduce((a:any,b:any)=>a+b.protein,0);
-
-  const sugar =
-    foodLog.reduce((a:any,b:any)=>a+b.sugar,0);
-
-
-  const score = Math.min(
-    100,
-    Math.round(
-      (completed / 4 * 35) +
-      (protein / 110 * 30) +
-      (walk / 30 * 25) +
-      (health.energy / 3 * 10)
-    )
-  );
 
 
   const date =
     new Date().toLocaleDateString(
       "en-US",
       {
-        weekday:"long",
-        month:"long",
-        day:"numeric"
+        weekday: "long",
+        month: "long",
+        day: "numeric",
       }
     );
 
 
-  function toggleHabit(id:number){
+  const completed =
+    habits.filter(
+      h => h.done
+    ).length;
+
+
+  const calories =
+    foodLog.reduce(
+      (a:any,b:any) => a + b.calories,
+      0
+    );
+
+
+  const protein =
+    foodLog.reduce(
+      (a:any,b:any) => a + b.protein,
+      0
+    );
+
+
+  const sugar =
+    foodLog.reduce(
+      (a:any,b:any) => a + b.sugar,
+      0
+    );
+
+
+  const score =
+    Math.min(
+      100,
+      Math.round(
+        (completed / 4 * 35) +
+        (protein / 110 * 30) +
+        (walk / 30 * 25) +
+        (health.energy / 3 * 10)
+      )
+    );
+
+
+  function toggleHabit(id:number) {
+
     setHabits(
       habits.map(h =>
         h.id === id
-        ? {...h, done:!h.done}
+        ? {...h, done: !h.done}
         : h
       )
     );
+
   }
 
 
-  function saveToday(){
-
-    const entry = {
-      date,
-      score,
-      protein,
-      calories,
-      walk,
-    };
+  function saveToday() {
 
     setHistory([
       ...history.filter(
-        (h:any)=>h.date!==date
+        (h:any) =>
+        h.date !== date
       ),
-      entry
+      {
+        date,
+        score,
+        protein,
+        calories,
+        walk,
+      }
     ]);
+
   }
     return (
 
@@ -172,7 +204,7 @@ export default function App() {
           <p>{date}</p>
 
           <h1>
-            Momentum
+            Good morning 🌿
           </h1>
 
           <p>
@@ -182,19 +214,18 @@ export default function App() {
         </header>
 
 
-
         <Card>
 
           <div className="momentum-row">
 
-            <div className="momentum-text">
+            <div>
 
               <h2>
                 Today's Momentum
               </h2>
 
               <p>
-                Your daily wellness score
+                Your wellness score
               </p>
 
             </div>
@@ -210,37 +241,7 @@ export default function App() {
         <Card>
 
           <h2>
-            Today's Snapshot
-          </h2>
-
-          <div className="task completed">
-            🌿 {completed}/4 habits
-          </div>
-
-          <div className="task">
-            🍗 {protein}g protein
-          </div>
-
-          <div className="task">
-            🔥 {calories} calories
-          </div>
-
-          <div className="task">
-            🚶 {walk} min walk
-          </div>
-
-          <button onClick={saveToday}>
-            Save Today's Progress
-          </button>
-
-        </Card>
-
-
-
-        <Card>
-
-          <h2>
-            Today's Flow
+            Today's Plan
           </h2>
 
 
@@ -267,6 +268,72 @@ export default function App() {
 
         </Card>
 
+
+
+        <Card>
+
+          <h2>
+            Today's Snapshot
+          </h2>
+
+
+          <div className="task">
+            🍗 Protein
+            <small>
+              {protein}g
+            </small>
+          </div>
+
+
+          <div className="task">
+            🔥 Calories
+            <small>
+              {calories}
+            </small>
+          </div>
+
+
+          <div className="task">
+            🚶 Movement
+            <small>
+              {walk} minutes
+            </small>
+          </div>
+
+
+          <button onClick={saveToday}>
+            Save Today's Progress
+          </button>
+
+
+        </Card>
+
+
+        <Card>
+
+          <h2>
+            Quick Add
+          </h2>
+
+
+          <button onClick={() => setTab("Nutrition")}>
+            🥗 Add Food
+          </button>
+
+
+          <button onClick={() => setTab("Move")}>
+            🚶 Add Movement
+          </button>
+
+
+          <button onClick={() => setTab("Health")}>
+            💗 Check In
+          </button>
+
+
+        </Card>
+
+
       </>
 
       )}
@@ -280,13 +347,8 @@ export default function App() {
         <Card>
 
           <h2>
-            Nutrition
+            Food
           </h2>
-
-
-          <div className="task completed">
-            🔥 {calories} calories
-          </div>
 
 
           <div className="task completed">
@@ -295,11 +357,16 @@ export default function App() {
 
 
           <div className="task">
-            🍬 {sugar}g sugar
+            🔥 {calories} calories
           </div>
 
-        </Card>
 
+          <div className="task">
+            🍬 {sugar} sugar
+          </div>
+
+
+        </Card>
 
 
         <Card>
@@ -320,9 +387,7 @@ export default function App() {
                 ])
               }
             >
-
               + {food.name}
-
             </button>
 
           ))}
@@ -331,16 +396,15 @@ export default function App() {
         </Card>
 
 
-
         <Card>
 
           <h2>
-            Food Log
+            Today's Food Log
           </h2>
 
 
           {foodLog.map(
-            (food:any,index:number)=>(
+            (food:any,index:number) => (
 
             <div
               className="task completed"
@@ -355,15 +419,14 @@ export default function App() {
 
 
               <button
-
                 onClick={() =>
                   setFoodLog(
                     foodLog.filter(
-                      (_,i)=>i!==index
+                      (_:any,i:number) =>
+                      i !== index
                     )
                   )
                 }
-
               >
                 Remove
               </button>
@@ -376,6 +439,7 @@ export default function App() {
 
         </Card>
 
+
       </>
 
       )}
@@ -387,12 +451,12 @@ export default function App() {
         <Card>
 
           <h2>
-            Movement
+            Move
           </h2>
 
 
           <div className="task">
-            🚶 Walk: {walk} minutes
+            🚶 Walk {walk} minutes
           </div>
 
 
@@ -401,7 +465,7 @@ export default function App() {
               setWalk(walk + 5)
             }
           >
-            + 5 Minutes
+            + Add 5 Minutes
           </button>
 
 
@@ -411,7 +475,6 @@ export default function App() {
               ? "task completed"
               : "task"
             }
-
             onClick={() =>
               setStrength(!strength)
             }
@@ -426,7 +489,6 @@ export default function App() {
               ? "task completed"
               : "task"
             }
-
             onClick={() =>
               setMobility(!mobility)
             }
@@ -446,7 +508,7 @@ export default function App() {
         <Card>
 
           <h2>
-            Health Check-In
+            Check In
           </h2>
 
 
@@ -471,7 +533,7 @@ export default function App() {
 
             value={health.notes}
 
-            onChange={(e)=>
+            onChange={(e) =>
               setHealth({
                 ...health,
                 notes:e.target.value
@@ -508,7 +570,7 @@ export default function App() {
 
 
           <h3>
-            History
+            Recent Days
           </h3>
 
 
@@ -523,7 +585,7 @@ export default function App() {
               {day.date}
 
               <small>
-                {day.score}% • {day.protein}g protein • {day.walk} min walk
+                {day.score}% • {day.protein}g protein • {day.walk} min
               </small>
 
             </div>
@@ -562,13 +624,11 @@ export default function App() {
             }
 
           >
-
             {item}
 
           </span>
 
         ))}
-
 
       </nav>
 
@@ -576,4 +636,5 @@ export default function App() {
     </div>
 
   );
+
 }
