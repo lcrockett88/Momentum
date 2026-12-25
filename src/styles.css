@@ -185,6 +185,16 @@ textarea {
   font-weight: 600;
 }
 
+.routine-pill {
+  width: auto;
+  margin: 12px 0 0 0;
+  padding: 6px 14px;
+  display: inline-block;
+}
+
+.next-card {
+  width: 100%;
+}
 
 .next-card {
   background: #f2f7f5;
