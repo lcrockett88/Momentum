@@ -1,4 +1,4 @@
-import { useState } from "react";
+import useLocalStorage from "./useLocalStorage";
 import Plan from "./Plan";
 import Move from "./Move";
 import Food from "./Food";
@@ -7,7 +7,11 @@ import Progress from "./Progress";
 import BottomNav from "./BottomNav";
 
 function App() {
-  const [page, setPage] = useState("Plan");
+  const [walking, setWalking] =
+  useLocalStorage("walking", 0);
+
+const [mobility, setMobility] =
+  useLocalStorage("mobility", 0);
 
   return (
     <>
