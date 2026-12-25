@@ -28,165 +28,254 @@ const startingTasks = [
   },
 ];
 
-
 export default function App() {
+  const [tab, setTab] = useState("Today");
 
   const [tasks, setTasks] = useState(startingTasks);
 
-
-  function toggleTask(id:number){
-
+  function toggleTask(id: number) {
     setTasks(
-      tasks.map(task =>
+      tasks.map((task) =>
         task.id === id
-          ? {...task, done: !task.done}
+          ? { ...task, done: !task.done }
           : task
       )
     );
-
   }
 
-
   const completed =
-    tasks.filter(task => task.done).length;
+    tasks.filter((task) => task.done).length;
 
-
-  const score =
-    Math.round(
-      (completed / tasks.length) * 100
-    );
-
+  const score = Math.round(
+    (completed / tasks.length) * 100
+  );
 
   return (
-
     <div className="app">
 
-      <header className="header">
-
-        <h1>Momentum</h1>
-
-        <p>
-          Good morning, Lisa 🌿
-        </p>
-
-      </header>
+      {tab === "Today" && (
+        <>
+          <header className="header">
+            <h1>Momentum</h1>
+            <p>Small actions. Stronger days.</p>
+          </header>
 
 
-      <section className="card score-card">
+          <section className="card score-card">
 
-        <div className="circle">
+            <div className="momentum-row">
 
-          {score}%
+              <div className="momentum-text">
 
-        </div>
+                <h2>
+                  Today's Momentum
+                </h2>
 
+                <p>
+                  Build your day one step at a time.
+                </p>
 
-        <h2>
-          Today's Momentum
-        </h2>
-
-
-        <p>
-          Small actions. Stronger days.
-        </p>
-
-      </section>
+              </div>
 
 
-      <section className="card">
+              <div className="circle">
 
-        <h2>
-          Today's Flow
-        </h2>
+                {score}%
 
+              </div>
 
-        {tasks.map(task => (
+            </div>
 
-          <div
-
-            key={task.id}
-
-            className={
-              task.done
-              ? "task completed"
-              : "task"
-            }
-
-            onClick={() =>
-              toggleTask(task.id)
-            }
-
-          >
-
-            <strong>
-              {task.done ? "✓ " : "○ "}
-              {task.title}
-            </strong>
-
-            <small>
-              {task.subtitle}
-            </small>
-
-          </div>
-
-        ))}
+          </section>
 
 
-      </section>
+          <section className="card">
+
+            <h2>
+              Today's Flow
+            </h2>
 
 
-      <section className="card">
+            {tasks.map((task) => (
 
-        <h2>
-          Quick Add
-        </h2>
+              <div
+                key={task.id}
+                className={
+                  task.done
+                    ? "task completed"
+                    : "task"
+                }
+                onClick={() =>
+                  toggleTask(task.id)
+                }
+              >
+
+                <strong>
+                  {task.done ? "✓ " : "○ "}
+                  {task.title}
+                </strong>
+
+                <small>
+                  {task.subtitle}
+                </small>
+
+              </div>
+
+            ))}
+
+          </section>
 
 
-        <button>
-          + Log Food
-        </button>
+          <section className="card">
+
+            <h2>
+              Quick Add
+            </h2>
+
+            <button>
+              + Log Food
+            </button>
+
+            <button>
+              + Log Walk
+            </button>
+
+            <button>
+              + Workout
+            </button>
+
+          </section>
+
+        </>
+      )}
 
 
-        <button>
-          + Log Walk
-        </button>
+
+      {tab === "Nutrition" && (
+        <>
+          <header className="header">
+            <h1>Nutrition</h1>
+            <p>Fuel your day with intention.</p>
+          </header>
 
 
-        <button>
-          + Workout
-        </button>
+          <section className="card">
+
+            <h2>
+              Today's Goals
+            </h2>
 
 
-      </section>
+            <div className="task completed">
+
+              <strong>
+                🍗 Protein
+              </strong>
+
+              <small>
+                82g / 110g
+              </small>
+
+            </div>
+
+
+            <div className="task">
+
+              <strong>
+                🍬 Added Sugar
+              </strong>
+
+              <small>
+                Keep it lower today
+              </small>
+
+            </div>
+
+
+            <div className="task">
+
+              <strong>
+                🔎 Ingredient Quality
+              </strong>
+
+              <small>
+                Focus on less processed choices
+              </small>
+
+            </div>
+
+          </section>
+
+
+          <section className="card">
+
+            <h2>
+              Quick Add
+            </h2>
+
+            <button>
+              + Breakfast
+            </button>
+
+            <button>
+              + Lunch
+            </button>
+
+            <button>
+              + Snack
+            </button>
+
+          </section>
+
+        </>
+      )}
+
+
+
+      {tab !== "Today" && tab !== "Nutrition" && (
+        <section className="card">
+
+          <h2>
+            {tab}
+          </h2>
+
+          <p>
+            Coming soon.
+          </p>
+
+        </section>
+      )}
+
 
 
       <nav className="nav">
 
-        <span className="active">
-          Today
-        </span>
+        {[
+          "Today",
+          "Nutrition",
+          "Move",
+          "Health",
+          "Progress",
+        ].map((item) => (
 
-        <span>
-          Nutrition
-        </span>
+          <span
+            key={item}
+            className={
+              tab === item
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              setTab(item)
+            }
+          >
+            {item}
+          </span>
 
-        <span>
-          Move
-        </span>
-
-        <span>
-          Health
-        </span>
-
-        <span>
-          Progress
-        </span>
+        ))}
 
       </nav>
 
-
     </div>
-
   );
-
 }
