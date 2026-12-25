@@ -173,3 +173,42 @@ textarea {
   padding: 14px;
   font-family: inherit;
 }
+
+.routine-pill {
+  margin-top: 12px;
+  border: none;
+  background: #f6d7df;
+  color: #4b4b4b;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+.next-card {
+  background: #f2f7f5;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+.next-card small {
+  color: #7a817d;
+  font-size: 12px;
+}
+
+
+.next-card strong {
+  font-size: 18px;
+}
+
+
+.next-card span {
+  color: #7a817d;
+  font-size: 14px;
+}
