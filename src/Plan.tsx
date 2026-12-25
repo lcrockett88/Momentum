@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Check, Coffee, Moon, Sun, Walk } from "lucide-react";
+import { Check, Coffee, Moon, Sun, Footprints } from "lucide-react";
 import {
   defaultVacation,
   defaultWeekend,
@@ -20,13 +20,11 @@ export default function Plan() {
   const [mode, setMode] = useState(defaultMode);
   const [completed, setCompleted] = useState<number[]>([]);
 
-
   const routine: Routine = useMemo(() => {
     if (mode === "Vacation") return defaultVacation;
     if (mode === "Weekend") return defaultWeekend;
     return defaultWorkday;
   }, [mode]);
-
 
   function toggleTask(id: number) {
     setCompleted((current) =>
@@ -36,11 +34,10 @@ export default function Plan() {
     );
   }
 
-
   function getIcon(category: string) {
-    switch(category) {
+    switch (category) {
       case "Move":
-        return <Walk size={18} />;
+        return <Footprints size={18} />;
 
       case "Nutrition":
         return <Coffee size={18} />;
@@ -53,15 +50,12 @@ export default function Plan() {
     }
   }
 
-
   const nextTask = routine.items.find(
     (item) => !completed.includes(item.id)
   );
 
-
   return (
     <div className="app">
-
 
       <div className="header">
 
@@ -76,7 +70,6 @@ export default function Plan() {
             day: "numeric",
           })}
         </p>
-
 
         <button
           className="routine-pill"
@@ -95,10 +88,7 @@ export default function Plan() {
 
       </div>
 
-
-
       {nextTask && (
-
         <div className="next-card">
 
           <small>Next</small>
@@ -112,10 +102,7 @@ export default function Plan() {
           </span>
 
         </div>
-
       )}
-
-
 
       <div className="card">
 
@@ -123,17 +110,13 @@ export default function Plan() {
           Today
         </h2>
 
-
         {routine.items
           .filter((item) => item.enabled)
           .map((item) => {
 
-            const done =
-              completed.includes(item.id);
-
+            const done = completed.includes(item.id);
 
             return (
-
               <div
                 key={item.id}
                 className={`task ${
@@ -147,12 +130,11 @@ export default function Plan() {
                 <div className="schedule-icon">
 
                   {done
-                    ? <Check size={18}/>
+                    ? <Check size={18} />
                     : getIcon(item.category)
                   }
 
                 </div>
-
 
                 <div>
 
@@ -166,16 +148,12 @@ export default function Plan() {
 
                 </div>
 
-
               </div>
-
             );
 
           })}
 
-
       </div>
-
 
     </div>
   );
