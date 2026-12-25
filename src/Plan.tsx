@@ -65,7 +65,7 @@ export default function Plan() {
       <div className="header">
 
         <h1>
-          Good morning
+          test
         </h1>
 
         <p>
