@@ -1,15 +1,16 @@
-import { useState } from "react";
+import useLocalStorage from "./useLocalStorage";
 import { scheduleTemplate } from "../data/scheduleTemplate";
 import { TimelineItem } from "../types";
 
-export function useTimeline() {
-  const [items, setItems] = useState<TimelineItem[]>(
+function useTimeline() {
+  const [items, setItems] = useLocalStorage<TimelineItem[]>(
+    "momentum-timeline",
     scheduleTemplate
   );
 
   function toggleComplete(id: string) {
-    setItems((current) =>
-      current.map((item) =>
+    setItems(
+      items.map((item) =>
         item.id === id
           ? {
               ...item,
@@ -25,3 +26,5 @@ export function useTimeline() {
     toggleComplete,
   };
 }
+
+export default useTimeline;
