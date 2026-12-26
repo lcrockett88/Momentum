@@ -1,37 +1,50 @@
-import { scheduleTemplate } from "../data/scheduleTemplate";
+import { useTimeline } from "../hooks/useTimeline";
 
 function Timeline() {
+  const { items, toggleComplete } = useTimeline();
+
   return (
     <div className="timeline">
-      {scheduleTemplate.map((item) => (
+      {items.map((item) => (
         <div
           key={item.id}
-          className="timeline-item"
+          className={`timeline-item ${
+            item.completed ? "completed" : ""
+          }`}
         >
           <div className="timeline-time">
             {item.time}
           </div>
 
           <div className="timeline-card">
-            <h3>{item.title}</h3>
+            <button
+              className="complete-button"
+              onClick={() => toggleComplete(item.id)}
+            >
+              {item.completed ? "✓" : "○"}
+            </button>
 
-            {item.duration && (
-              <p>{item.duration} min</p>
-            )}
+            <div className="timeline-content">
+              <h3>{item.title}</h3>
 
-            <small>{item.category}</small>
+              {item.duration && (
+                <p>{item.duration} min</p>
+              )}
 
-            {item.category === "Food" && (
-              <button>
-                + Add Food
-              </button>
-            )}
+              <small>{item.category}</small>
 
-            {item.category === "Movement" && (
-              <button>
-                + Choose Workout
-              </button>
-            )}
+              {item.category === "Food" && (
+                <button className="action-button">
+                  + Add Food
+                </button>
+              )}
+
+              {item.category === "Movement" && (
+                <button className="action-button">
+                  + Choose Workout
+                </button>
+              )}
+            </div>
           </div>
         </div>
       ))}
