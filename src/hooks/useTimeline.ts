@@ -65,6 +65,41 @@ function useTimeline() {
     );
   }
 
+  function moveItem(
+    id: string,
+    direction: "up" | "down"
+  ) {
+    const index = items.findIndex(
+      (item) => item.id === id
+    );
+
+    if (index === -1) return;
+
+    const newItems = [...items];
+
+    const newIndex =
+      direction === "up"
+        ? index - 1
+        : index + 1;
+
+    if (
+      newIndex < 0 ||
+      newIndex >= items.length
+    ) {
+      return;
+    }
+
+    [
+      newItems[index],
+      newItems[newIndex],
+    ] = [
+      newItems[newIndex],
+      newItems[index],
+    ];
+
+    setItems(newItems);
+  }
+
   return {
     items,
     toggleComplete,
@@ -72,6 +107,7 @@ function useTimeline() {
     addChildItem,
     updateItem,
     deleteItem,
+    moveItem,
   };
 }
 
