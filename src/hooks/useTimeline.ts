@@ -47,11 +47,22 @@ function useTimeline() {
     );
   }
 
+  function updateItem(updatedItem: TimelineItem) {
+    setItems(
+      items.map((item) =>
+        item.id === updatedItem.id
+          ? updatedItem
+          : item
+      )
+    );
+  }
+
   return {
     items,
     toggleComplete,
     addItem,
     addChildItem,
+    updateItem,
   };
 }
 
