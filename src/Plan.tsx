@@ -1,14 +1,21 @@
+import { useState } from "react";
 import Timeline from "./components/Timeline";
 import BottomNav from "./components/BottomNav";
 
 function Plan() {
+  const [walkingGoal, setWalkingGoal] = useState(30);
+
+  function adjustWalkingGoal(amount: number) {
+    setWalkingGoal((current) =>
+      Math.max(0, current + amount)
+    );
+  }
+
   return (
     <div className="page">
 
       <header className="home-header">
-        <h1>
-          Good Morning
-        </h1>
+        <h1>Plan</h1>
 
         <button className="day-pill">
           Workday
@@ -17,6 +24,7 @@ function Plan() {
 
 
       <section className="goal-card">
+
         <div>
           <h3>
             Walking Pad
@@ -27,9 +35,33 @@ function Plan() {
           </p>
         </div>
 
-        <div className="goal-value">
-          30 min
+
+        <div className="goal-controls">
+
+          <button
+            onClick={() =>
+              adjustWalkingGoal(-5)
+            }
+          >
+            −
+          </button>
+
+
+          <span>
+            {walkingGoal} min
+          </span>
+
+
+          <button
+            onClick={() =>
+              adjustWalkingGoal(5)
+            }
+          >
+            +
+          </button>
+
         </div>
+
       </section>
 
 
