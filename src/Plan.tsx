@@ -1,4 +1,5 @@
 import Timeline from "./components/Timeline";
+import BottomNav from "./components/BottomNav";
 
 function Plan() {
   return (
@@ -17,6 +18,7 @@ function Plan() {
         </button>
       </div>
 
+
       <section className="goal-card">
         <div>
           <h3>Walking Pad</h3>
@@ -32,6 +34,9 @@ function Plan() {
 
 
       <Timeline />
+
+
+      <BottomNav />
 
     </div>
   );
