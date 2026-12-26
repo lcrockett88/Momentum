@@ -1,13 +1,16 @@
-import { useState } from "react";
 import Timeline from "./components/Timeline";
 import BottomNav from "./components/BottomNav";
+import useLocalStorage from "./hooks/useLocalStorage";
 
 function Plan() {
-  const [walkingGoal, setWalkingGoal] = useState(30);
+  const [walkingGoal, setWalkingGoal] = useLocalStorage(
+    "momentum-walking-goal",
+    30
+  );
 
   function adjustWalkingGoal(amount: number) {
-    setWalkingGoal((current) =>
-      Math.max(0, current + amount)
+    setWalkingGoal(
+      Math.max(0, walkingGoal + amount)
     );
   }
 
