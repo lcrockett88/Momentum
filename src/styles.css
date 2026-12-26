@@ -43,7 +43,7 @@ button {
 .page {
   min-height: 100vh;
   background: var(--bg);
-  padding: 24px 20px 100px;
+  padding: 24px 20px 110px;
 }
 
 
@@ -63,7 +63,7 @@ button {
 }
 
 
-/* DAY */
+/* DAY BUTTON */
 
 .day-pill {
   background: var(--pink-light);
@@ -74,7 +74,7 @@ button {
 }
 
 
-/* WALKING GOAL */
+/* GOAL CARD */
 
 .goal-card {
   background: var(--card);
@@ -212,7 +212,7 @@ button {
 }
 
 
-/* ACTIONS */
+/* ACTION BUTTONS */
 
 .action-button {
   margin-top: 12px;
@@ -223,7 +223,7 @@ button {
 }
 
 
-/* MENUS */
+/* MENU */
 
 .item-menu {
   position: relative;
@@ -300,9 +300,9 @@ button {
 }
 
 
-/* NAV */
+/* BOTTOM NAV */
 
-.bottom-nav {
+.nav {
   position: fixed;
   left: 12px;
   right: 12px;
@@ -316,6 +316,7 @@ button {
   box-shadow:
     0 6px 24px rgba(0,0,0,0.12);
   z-index: 50;
+  padding: 6px;
 }
 
 .nav-item {
@@ -328,6 +329,17 @@ button {
   gap: 5px;
   color: var(--muted);
   font-size: 12px;
+  border-radius: 16px;
+}
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-label {
+  line-height: 1;
 }
 
 .nav-item.active {
