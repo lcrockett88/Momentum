@@ -1,6 +1,6 @@
 import { foodLibrary } from "../data/foodLibrary";
 import { TimelineItem } from "../types";
-import { useTimeline } from "../hooks/useTimeline";
+import useTimeline from "../hooks/useTimeline";
 
 function FoodPicker({
   parentId,

@@ -1,4 +1,4 @@
-import { useTimeline } from "../hooks/useTimeline";
+import useTimeline from "../hooks/useTimeline";
 
 function AddItemButton() {
   const { addItem } = useTimeline();

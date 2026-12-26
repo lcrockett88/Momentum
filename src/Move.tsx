@@ -1,36 +1,61 @@
-<div className="task movement-row">
+import { Footprints } from "lucide-react";
+import useLocalStorage from "./useLocalStorage";
+import "./styles.css";
 
-  <div className="schedule-icon">
-    <Footprints size={20} />
-  </div>
+export default function Move() {
+  const [walking, setWalking] = useLocalStorage<number>(
+    "momentum-walking-minutes",
+    0
+  );
 
-  <div className="task-info">
-    <strong>Walking Pad</strong>
-    <small>Goal: 30 min</small>
-  </div>
+  return (
+    <div className="app">
 
-  <div className="movement-controls">
+      <div className="header">
+        <h1>Move</h1>
+      </div>
 
-    <button
-      onClick={() =>
-        setWalking(Math.max(0, walking - 5))
-      }
-    >
-      -
-    </button>
+      <div className="card">
+        <div className="task movement-row">
 
-    <strong>
-      {walking} min
-    </strong>
+          <div className="schedule-icon">
+            <Footprints size={20} />
+          </div>
 
-    <button
-      onClick={() =>
-        setWalking(walking + 5)
-      }
-    >
-      +
-    </button>
+          <div className="task-info">
+            <strong>Walking Pad</strong>
+            <small>Goal: 30 min</small>
+          </div>
 
-  </div>
+          <div className="movement-controls">
 
-</div>
+            <button
+              aria-label="Decrease walking minutes"
+              onClick={() =>
+                setWalking(Math.max(0, walking - 5))
+              }
+            >
+              -
+            </button>
+
+            <strong>
+              {walking} min
+            </strong>
+
+            <button
+              aria-label="Increase walking minutes"
+              onClick={() =>
+                setWalking(walking + 5)
+              }
+            >
+              +
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  );
+}
