@@ -1,10 +1,10 @@
 import { useState } from "react";
+import { Pencil } from "lucide-react";
 import { TimelineItem } from "../types";
 import useTimeline from "../hooks/useTimeline";
 import FoodPicker from "./FoodPicker";
 import MovementPicker from "./MovementPicker";
 import EditItemModal from "./EditItemModal";
-import ItemMenu from "./ItemMenu";
 
 function TimelineCard({
   item,
@@ -32,10 +32,11 @@ function TimelineCard({
         item.completed ? "completed" : ""
       }`}
     >
-      <div className="timeline-card">
+
+      <div className="timeline-row">
 
         <button
-          className="complete-button"
+          className="small-check"
           onClick={() =>
             toggleComplete(item.id)
           }
@@ -45,9 +46,9 @@ function TimelineCard({
         </button>
 
 
-        <div className="timeline-content">
+        <div className="timeline-info">
 
-          <div className="timeline-header">
+          <div className="timeline-title-row">
 
             <div>
               <h3>{item.title}</h3>
@@ -58,54 +59,51 @@ function TimelineCard({
             </div>
 
 
-            <ItemMenu
-              onEdit={() =>
+            <button
+              className="edit-button"
+              onClick={() =>
                 setEditing(true)
               }
-              onDelete={() =>
-                deleteItem(item.id)
-              }
-              onMoveUp={() =>
-                moveItem(item.id, "up")
-              }
-              onMoveDown={() =>
-                moveItem(item.id, "down")
-              }
-            />
+              aria-label="Edit item"
+            >
+              <Pencil size={17} />
+            </button>
 
           </div>
 
 
           {item.duration && (
-            <span className="duration">
+            <span className="timeline-meta">
               {item.duration} min
             </span>
           )}
 
 
-          {item.details && (
-            <p className="details">
-              {item.details}
-            </p>
+          {item.category !== "Personal" && (
+            <span className="timeline-category">
+              {item.category}
+            </span>
           )}
 
 
-          {item.category !== "Personal" && (
-            <span className="category">
-              {item.category}
-            </span>
+          {item.details && (
+            <p className="timeline-details">
+              {item.details}
+            </p>
           )}
 
 
           {item.category === "Food" && (
             <>
               <button
-                className="action-button"
+                className="timeline-action"
                 onClick={() =>
                   setShowFood(!showFood)
                 }
               >
-                + Add Food
+                {showFood
+                  ? "Hide meals"
+                  : "Add meal →"}
               </button>
 
               {showFood && (
@@ -120,12 +118,14 @@ function TimelineCard({
           {item.category === "Movement" && (
             <>
               <button
-                className="action-button"
+                className="timeline-action"
                 onClick={() =>
                   setShowMovement(!showMovement)
                 }
               >
-                + Choose Workout
+                {showMovement
+                  ? "Hide options"
+                  : "Choose movement →"}
               </button>
 
               {showMovement && (
@@ -137,6 +137,7 @@ function TimelineCard({
           )}
 
         </div>
+
       </div>
 
 
@@ -175,7 +176,7 @@ function TimelineCard({
 }
 
 
-function Timeline() {
+export default function Timeline() {
   const {
     items,
     toggleComplete,
@@ -199,5 +200,3 @@ function Timeline() {
     </div>
   );
 }
-
-export default Timeline;
