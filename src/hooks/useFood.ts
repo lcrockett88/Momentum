@@ -68,6 +68,11 @@ export default function useFood() {
     let carbs = 0;
     let fat = 0;
     let sugar = 0;
+    let fiber = 0;
+    let fruitServings = 0;
+    let vegetableServings = 0;
+    let water = 0;
+    let addedSugar = 0;
 
     meals.forEach((meal) => {
       meal.items.forEach((foodId) => {
@@ -82,6 +87,11 @@ export default function useFood() {
         carbs += food.carbs;
         fat += food.fat;
         sugar += food.sugar;
+        fiber += food.fiber;
+        fruitServings += food.fruitServings;
+        vegetableServings += food.vegetableServings;
+        water += food.water;
+        addedSugar += food.addedSugar;
       });
     });
 
@@ -91,6 +101,11 @@ export default function useFood() {
       carbs,
       fat,
       sugar,
+      fiber,
+      fruitServings,
+      vegetableServings,
+      water,
+      addedSugar,
     };
   }, [meals]);
 
