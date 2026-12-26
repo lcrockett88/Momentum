@@ -36,18 +36,32 @@ function TimelineCard({
 
         <button
           className="complete-button"
-          onClick={() => toggleComplete(item.id)}
+          onClick={() =>
+            toggleComplete(item.id)
+          }
+          aria-label="Complete item"
         >
-          {item.completed ? "✓" : "○"}
+          {item.completed ? "✓" : ""}
         </button>
+
 
         <div className="timeline-content">
 
           <div className="timeline-header">
-            <h3>{item.title}</h3>
+
+            <div>
+              <h3>{item.title}</h3>
+
+              {item.time && (
+                <p>{item.time}</p>
+              )}
+            </div>
+
 
             <ItemMenu
-              onEdit={() => setEditing(true)}
+              onEdit={() =>
+                setEditing(true)
+              }
               onDelete={() =>
                 deleteItem(item.id)
               }
@@ -58,21 +72,29 @@ function TimelineCard({
                 moveItem(item.id, "down")
               }
             />
+
           </div>
 
-          {item.time && (
-            <p>{item.time}</p>
-          )}
 
           {item.duration && (
-            <p>
+            <span className="duration">
               {item.duration} min
+            </span>
+          )}
+
+
+          {item.details && (
+            <p className="details">
+              {item.details}
             </p>
           )}
 
-          <small>
-            {item.category}
-          </small>
+
+          {item.category !== "Personal" && (
+            <span className="category">
+              {item.category}
+            </span>
+          )}
 
 
           {item.category === "Food" && (
