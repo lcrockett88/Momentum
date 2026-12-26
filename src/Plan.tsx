@@ -13,28 +13,35 @@ function Plan() {
     );
   }
 
+  const today = new Date();
+
+  const dateLabel = today.toLocaleDateString(
+    "en-US",
+    {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    }
+  );
+
   return (
     <div className="page">
 
-      <header className="home-header">
-        <h1>Plan</h1>
-
-        <button className="day-pill">
-          Workday
-        </button>
+      <header className="plan-header">
+        <div>
+          <h1>Plan</h1>
+          <p>{dateLabel}</p>
+        </div>
       </header>
 
 
-      <section className="goal-card">
+      <section className="today-summary">
 
         <div>
-          <h3>
-            Walking Pad
-          </h3>
-
-          <p>
-            Daily goal
-          </p>
+          <span>Walking goal</span>
+          <strong>
+            {walkingGoal} min
+          </strong>
         </div>
 
 
@@ -48,12 +55,6 @@ function Plan() {
             −
           </button>
 
-
-          <span>
-            {walkingGoal} min
-          </span>
-
-
           <button
             onClick={() =>
               adjustWalkingGoal(5)
@@ -65,6 +66,11 @@ function Plan() {
         </div>
 
       </section>
+
+
+      <h2 className="section-title">
+        Today
+      </h2>
 
 
       <Timeline />
