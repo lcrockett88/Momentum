@@ -1,36 +1,59 @@
-import { useState } from "react";
+import { useTimeline } from "../hooks/useTimeline";
 
 function AddItemButton() {
-  const [open, setOpen] = useState(false);
+  const { addItem } = useTimeline();
+
+  function addFood() {
+    addItem({
+      id: Date.now().toString(),
+      title: "New Meal",
+      time: "12:00 PM",
+      category: "Food",
+      completed: false,
+      details: "Add food details",
+    });
+  }
+
+  function addWorkout() {
+    addItem({
+      id: Date.now().toString(),
+      title: "New Workout",
+      time: "4:00 PM",
+      category: "Movement",
+      completed: false,
+      details: "Choose workout",
+    });
+  }
+
+  function addTask() {
+    addItem({
+      id: Date.now().toString(),
+      title: "New Task",
+      time: "3:00 PM",
+      category: "Personal",
+      completed: false,
+    });
+  }
 
   return (
     <div>
-      <button
-        onClick={() => setOpen(!open)}
-        className="add-button"
-      >
+      <button className="add-button">
         + Add
       </button>
 
-      {open && (
-        <div className="add-menu">
-          <button>
-            🍽 Food
-          </button>
+      <div className="add-menu">
+        <button onClick={addFood}>
+          🍽 Food
+        </button>
 
-          <button>
-            💪 Workout
-          </button>
+        <button onClick={addWorkout}>
+          💪 Workout
+        </button>
 
-          <button>
-            ✓ Task
-          </button>
-
-          <button>
-            📅 Appointment
-          </button>
-        </div>
-      )}
+        <button onClick={addTask}>
+          ✓ Task
+        </button>
+      </div>
     </div>
   );
 }
