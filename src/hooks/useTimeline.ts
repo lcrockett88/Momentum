@@ -28,10 +28,30 @@ function useTimeline() {
     ]);
   }
 
+  function addChildItem(
+    parentId: string,
+    child: TimelineItem
+  ) {
+    setItems(
+      items.map((item) =>
+        item.id === parentId
+          ? {
+              ...item,
+              children: [
+                ...(item.children || []),
+                child,
+              ],
+            }
+          : item
+      )
+    );
+  }
+
   return {
     items,
     toggleComplete,
     addItem,
+    addChildItem,
   };
 }
 
