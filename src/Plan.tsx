@@ -5,25 +5,25 @@ function Plan() {
   return (
     <div className="page">
 
-      <div className="greeting-row">
-        <div>
-          <h1>Good Morning</h1>
-          <p className="subtitle">
-            Let’s build some momentum.
-          </p>
-        </div>
+      <header className="home-header">
+        <h1>
+          Good Morning
+        </h1>
 
         <button className="day-pill">
           Workday
         </button>
-      </div>
+      </header>
 
 
       <section className="goal-card">
         <div>
-          <h3>Walking Pad</h3>
+          <h3>
+            Walking Pad
+          </h3>
+
           <p>
-            Daily movement goal
+            Daily goal
           </p>
         </div>
 
