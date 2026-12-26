@@ -10,11 +10,16 @@ function TimelineCard({
   toggleComplete,
   updateItem,
   deleteItem,
+  moveItem,
 }: {
   item: TimelineItem;
   toggleComplete: (id: string) => void;
   updateItem: (item: TimelineItem) => void;
   deleteItem: (id: string) => void;
+  moveItem: (
+    id: string,
+    direction: "up" | "down"
+  ) => void;
 }) {
   const [showFood, setShowFood] = useState(false);
   const [showMovement, setShowMovement] = useState(false);
@@ -60,6 +65,22 @@ function TimelineCard({
               }
             >
               Delete
+            </button>
+
+            <button
+              onClick={() =>
+                moveItem(item.id, "up")
+              }
+            >
+              ↑
+            </button>
+
+            <button
+              onClick={() =>
+                moveItem(item.id, "down")
+              }
+            >
+              ↓
             </button>
           </div>
 
@@ -112,6 +133,7 @@ function TimelineCard({
           toggleComplete={toggleComplete}
           updateItem={updateItem}
           deleteItem={deleteItem}
+          moveItem={moveItem}
         />
       ))}
 
@@ -140,6 +162,7 @@ function Timeline() {
     toggleComplete,
     updateItem,
     deleteItem,
+    moveItem,
   } = useTimeline();
 
   return (
@@ -151,6 +174,7 @@ function Timeline() {
           toggleComplete={toggleComplete}
           updateItem={updateItem}
           deleteItem={deleteItem}
+          moveItem={moveItem}
         />
       ))}
     </div>
