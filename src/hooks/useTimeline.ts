@@ -1,12 +1,18 @@
 import useLocalStorage from "./useLocalStorage";
-import { scheduleTemplate } from "../data/scheduleTemplate";
+import { routines, DayMode } from "../data/routines";
 import { TimelineItem } from "../types";
 
 function useTimeline() {
-  const [items, setItems] = useLocalStorage<TimelineItem[]>(
-    "momentum-timeline",
-    scheduleTemplate
+  const [mode, setMode] = useLocalStorage<DayMode>(
+    "momentum-day-mode",
+    "Workday"
   );
+
+  const [items, setItems] = useLocalStorage<TimelineItem[]>(
+    `momentum-timeline-${mode}`,
+    routines[mode]
+  );
+
 
   function toggleComplete(id: string) {
     setItems(
@@ -21,12 +27,14 @@ function useTimeline() {
     );
   }
 
+
   function addItem(item: TimelineItem) {
     setItems([
       ...items,
       item,
     ]);
   }
+
 
   function addChildItem(
     parentId: string,
@@ -47,6 +55,7 @@ function useTimeline() {
     );
   }
 
+
   function updateItem(updatedItem: TimelineItem) {
     setItems(
       items.map((item) =>
@@ -57,6 +66,7 @@ function useTimeline() {
     );
   }
 
+
   function deleteItem(id: string) {
     setItems(
       items.filter(
@@ -64,6 +74,7 @@ function useTimeline() {
       )
     );
   }
+
 
   function moveItem(
     id: string,
@@ -100,8 +111,16 @@ function useTimeline() {
     setItems(newItems);
   }
 
+
+  function changeMode(newMode: DayMode) {
+    setMode(newMode);
+  }
+
+
   return {
     items,
+    mode,
+    setMode: changeMode,
     toggleComplete,
     addItem,
     addChildItem,
