@@ -47,7 +47,8 @@ export default function FoodLibrary({
 
             <span>
               {food.calories} cal •{" "}
-              {food.protein}g protein
+{food.protein}g protein •{" "}
+{food.fiber}g fiber
             </span>
           </button>
         ))}
@@ -66,7 +67,8 @@ export default function FoodLibrary({
 
           <span>
             {food.calories} cal •{" "}
-            {food.protein}g protein
+{food.protein}g protein •{" "}
+{food.fiber}g fiber
           </span>
         </button>
       ))}
