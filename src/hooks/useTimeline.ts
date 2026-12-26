@@ -57,12 +57,21 @@ function useTimeline() {
     );
   }
 
+  function deleteItem(id: string) {
+    setItems(
+      items.filter(
+        (item) => item.id !== id
+      )
+    );
+  }
+
   return {
     items,
     toggleComplete,
     addItem,
     addChildItem,
     updateItem,
+    deleteItem,
   };
 }
 
