@@ -4,6 +4,7 @@ import useTimeline from "../hooks/useTimeline";
 import FoodPicker from "./FoodPicker";
 import MovementPicker from "./MovementPicker";
 import EditItemModal from "./EditItemModal";
+import ItemMenu from "./ItemMenu";
 
 function TimelineCard({
   item,
@@ -42,52 +43,42 @@ function TimelineCard({
 
         <div className="timeline-content">
 
-          <h3>{item.title}</h3>
+          <div className="timeline-header">
+            <h3>{item.title}</h3>
 
-          {item.time && <p>{item.time}</p>}
-
-          {item.duration && (
-            <p>{item.duration} min</p>
-          )}
-
-          <small>{item.category}</small>
-
-          <div>
-            <button
-              onClick={() => setEditing(true)}
-            >
-              Edit
-            </button>
-
-            <button
-              onClick={() =>
+            <ItemMenu
+              onEdit={() => setEditing(true)}
+              onDelete={() =>
                 deleteItem(item.id)
               }
-            >
-              Delete
-            </button>
-
-            <button
-              onClick={() =>
+              onMoveUp={() =>
                 moveItem(item.id, "up")
               }
-            >
-              ↑
-            </button>
-
-            <button
-              onClick={() =>
+              onMoveDown={() =>
                 moveItem(item.id, "down")
               }
-            >
-              ↓
-            </button>
+            />
           </div>
+
+          {item.time && (
+            <p>{item.time}</p>
+          )}
+
+          {item.duration && (
+            <p>
+              {item.duration} min
+            </p>
+          )}
+
+          <small>
+            {item.category}
+          </small>
 
 
           {item.category === "Food" && (
             <>
               <button
+                className="action-button"
                 onClick={() =>
                   setShowFood(!showFood)
                 }
@@ -107,6 +98,7 @@ function TimelineCard({
           {item.category === "Movement" && (
             <>
               <button
+                className="action-button"
                 onClick={() =>
                   setShowMovement(!showMovement)
                 }
@@ -126,16 +118,21 @@ function TimelineCard({
       </div>
 
 
-      {item.children?.map((child) => (
-        <TimelineCard
-          key={child.id}
-          item={child}
-          toggleComplete={toggleComplete}
-          updateItem={updateItem}
-          deleteItem={deleteItem}
-          moveItem={moveItem}
-        />
-      ))}
+      {item.children &&
+        item.children.length > 0 && (
+          <div className="children">
+            {item.children.map((child) => (
+              <TimelineCard
+                key={child.id}
+                item={child}
+                toggleComplete={toggleComplete}
+                updateItem={updateItem}
+                deleteItem={deleteItem}
+                moveItem={moveItem}
+              />
+            ))}
+          </div>
+        )}
 
 
       {editing && (
