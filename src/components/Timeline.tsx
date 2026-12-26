@@ -1,25 +1,30 @@
+import { useState } from "react";
 import { useTimeline } from "../hooks/useTimeline";
 import { TimelineItem } from "../types";
+import FoodPicker from "./FoodPicker";
+import MovementPicker from "./MovementPicker";
 
 function TimelineCard({
   item,
   toggleComplete,
-  nested = false,
 }: {
   item: TimelineItem;
   toggleComplete: (id: string) => void;
-  nested?: boolean;
 }) {
+  const [showFood, setShowFood] = useState(false);
+  const [showMovement, setShowMovement] = useState(false);
+
   return (
     <div
       className={`timeline-item ${
         item.completed ? "completed" : ""
-      } ${nested ? "nested" : ""}`}
+      }`}
     >
       <div className="timeline-card">
+
         <button
-          className="complete-button"
           onClick={() => toggleComplete(item.id)}
+          className="complete-button"
         >
           {item.completed ? "✓" : "○"}
         </button>
@@ -34,31 +39,50 @@ function TimelineCard({
           <small>{item.category}</small>
 
           {item.category === "Food" && (
-            <button className="action-button">
-              + Add Food
-            </button>
+            <>
+              <button
+                onClick={() =>
+                  setShowFood(!showFood)
+                }
+              >
+                + Add Food
+              </button>
+
+              {showFood && (
+                <FoodPicker
+                  parentId={item.id}
+                />
+              )}
+            </>
           )}
 
           {item.category === "Movement" && (
-            <button className="action-button">
-              + Choose Workout
-            </button>
+            <>
+              <button
+                onClick={() =>
+                  setShowMovement(!showMovement)
+                }
+              >
+                + Choose Workout
+              </button>
+
+              {showMovement && (
+                <MovementPicker
+                  parentId={item.id}
+                />
+              )}
+            </>
           )}
         </div>
       </div>
 
-      {item.children && item.children.length > 0 && (
-        <div className="children">
-          {item.children.map((child) => (
-            <TimelineCard
-              key={child.id}
-              item={child}
-              toggleComplete={toggleComplete}
-              nested
-            />
-          ))}
-        </div>
-      )}
+      {item.children?.map((child) => (
+        <TimelineCard
+          key={child.id}
+          item={child}
+          toggleComplete={toggleComplete}
+        />
+      ))}
     </div>
   );
 }
