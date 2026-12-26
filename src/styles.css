@@ -306,3 +306,165 @@ button {
 .nav-item.active {
   color: var(--pink);
 }
+
+/* PLAN REDESIGN */
+
+.plan-header {
+  margin-bottom: 24px;
+}
+
+.plan-header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.plan-header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+
+.today-summary {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 18px;
+  margin-bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.05);
+}
+
+.today-summary span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.today-summary strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 4px;
+}
+
+
+.section-title {
+  font-size: 20px;
+  margin: 0 0 14px;
+}
+
+
+/* TIMELINE ROW */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+
+.small-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--pink);
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  padding: 0;
+}
+
+.completed .small-check {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+
+.timeline-info {
+  flex: 1;
+}
+
+
+.timeline-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+
+.timeline-title-row h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+
+.timeline-title-row p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+.edit-button {
+  color: var(--muted);
+  padding: 4px;
+}
+
+
+.timeline-meta,
+.timeline-category {
+  display: inline-block;
+  margin-top: 10px;
+  margin-right: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+
+.timeline-meta {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+
+.timeline-category {
+  background: var(--pink-light);
+  color: var(--pink);
+}
+
+
+.timeline-details {
+  color: var(--muted);
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+
+.timeline-action {
+  margin-top: 12px;
+  color: var(--pink);
+  font-weight: 600;
+  padding: 0;
+}
+
+
+.children {
+  margin-left: 34px;
+  margin-top: 8px;
+}
