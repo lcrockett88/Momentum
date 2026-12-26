@@ -9,10 +9,12 @@ function TimelineCard({
   item,
   toggleComplete,
   updateItem,
+  deleteItem,
 }: {
   item: TimelineItem;
   toggleComplete: (id: string) => void;
   updateItem: (item: TimelineItem) => void;
+  deleteItem: (id: string) => void;
 }) {
   const [showFood, setShowFood] = useState(false);
   const [showMovement, setShowMovement] = useState(false);
@@ -37,23 +39,29 @@ function TimelineCard({
 
           <h3>{item.title}</h3>
 
-          {item.time && (
-            <p>{item.time}</p>
-          )}
+          {item.time && <p>{item.time}</p>}
 
           {item.duration && (
             <p>{item.duration} min</p>
           )}
 
-          <small>
-            {item.category}
-          </small>
+          <small>{item.category}</small>
 
-          <button
-            onClick={() => setEditing(true)}
-          >
-            Edit
-          </button>
+          <div>
+            <button
+              onClick={() => setEditing(true)}
+            >
+              Edit
+            </button>
+
+            <button
+              onClick={() =>
+                deleteItem(item.id)
+              }
+            >
+              Delete
+            </button>
+          </div>
 
 
           {item.category === "Food" && (
@@ -97,19 +105,15 @@ function TimelineCard({
       </div>
 
 
-      {item.children &&
-        item.children.length > 0 && (
-          <div className="children">
-            {item.children.map((child) => (
-              <TimelineCard
-                key={child.id}
-                item={child}
-                toggleComplete={toggleComplete}
-                updateItem={updateItem}
-              />
-            ))}
-          </div>
-        )}
+      {item.children?.map((child) => (
+        <TimelineCard
+          key={child.id}
+          item={child}
+          toggleComplete={toggleComplete}
+          updateItem={updateItem}
+          deleteItem={deleteItem}
+        />
+      ))}
 
 
       {editing && (
@@ -135,24 +139,22 @@ function Timeline() {
     items,
     toggleComplete,
     updateItem,
+    deleteItem,
   } = useTimeline();
-
 
   return (
     <div className="timeline">
-
       {items.map((item) => (
         <TimelineCard
           key={item.id}
           item={item}
           toggleComplete={toggleComplete}
           updateItem={updateItem}
+          deleteItem={deleteItem}
         />
       ))}
-
     </div>
   );
 }
-
 
 export default Timeline;
