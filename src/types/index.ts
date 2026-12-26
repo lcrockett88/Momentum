@@ -15,4 +15,5 @@ export type TimelineItem = {
   completed: boolean;
   recurring?: boolean;
   details?: string;
+  children?: TimelineItem[];
 };
