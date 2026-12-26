@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import ProgressBar from "./ProgressBar";
 import FoodLibrary from "./components/FoodLibrary";
@@ -9,12 +10,11 @@ export default function Food() {
   const {
     meals,
     totals,
+    addFood,
     removeFood,
   } = useFood();
 
-  function handleSelectFood(id: string) {
-    console.log("Selected food:", id);
-  }
+  const [selectedFood, setSelectedFood] = useState<string | null>(null);
 
   return (
     <div className="app">
@@ -48,32 +48,23 @@ export default function Food() {
           goal={50}
           unit="g"
         />
-
       </div>
 
 
       <div className="card">
-
         <h2>Meals</h2>
 
         {meals.map((meal) => (
-
           <div key={meal.name}>
 
             <div className="task">
-              <strong>
-                {meal.name}
-              </strong>
+              <strong>{meal.name}</strong>
             </div>
 
-
             {meal.items.length > 0 ? (
-
               meal.items.map((foodId, index) => {
-
                 const food = foods.find(
-                  (item) =>
-                    item.id === foodId
+                  (item) => item.id === foodId
                 );
 
                 if (!food) return null;
@@ -83,7 +74,6 @@ export default function Food() {
                     className="task"
                     key={`${foodId}-${index}`}
                   >
-
                     <div>
                       {food.name}
                     </div>
@@ -102,36 +92,56 @@ export default function Food() {
                         )
                       }
                     />
-
                   </div>
                 );
               })
-
             ) : (
-
               <div className="task">
                 <span
                   style={{
-                    color:"#7a817d"
+                    color: "#7a817d",
                   }}
                 >
                   Not logged
                 </span>
               </div>
-
             )}
 
           </div>
-
         ))}
-
       </div>
 
 
       <FoodLibrary
-        onSelect={handleSelectFood}
+        onSelect={(id) =>
+          setSelectedFood(id)
+        }
       />
 
+
+      {selectedFood && (
+        <div className="card">
+
+          <h2>Add to meal</h2>
+
+          {meals.map((meal) => (
+            <button
+              key={meal.name}
+              onClick={() => {
+                addFood(
+                  meal.name,
+                  selectedFood
+                );
+
+                setSelectedFood(null);
+              }}
+            >
+              {meal.name}
+            </button>
+          ))}
+
+        </div>
+      )}
 
     </div>
   );
