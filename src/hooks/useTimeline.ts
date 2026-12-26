@@ -21,9 +21,17 @@ function useTimeline() {
     );
   }
 
+  function addItem(item: TimelineItem) {
+    setItems([
+      ...items,
+      item,
+    ]);
+  }
+
   return {
     items,
     toggleComplete,
+    addItem,
   };
 }
 
